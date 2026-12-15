@@ -33,12 +33,12 @@ jobs:
           python -m pip check
           npm ci --ignore-scripts --no-audit --no-fund
           node_modules/.bin/puppeteer browsers install chrome-headless-shell
+      - name: Allow Chrome's user namespace sandbox
+        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor.
+        # Lifting the restriction on this disposable runner keeps Chrome's sandbox enabled.
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Test and build
-        env:
-          # Use the hosted runner's sandbox helper for the pinned headless shell.
-          CHROME_DEVEL_SANDBOX: /opt/google/chrome/chrome-sandbox
         run: |
-          test -x "$CHROME_DEVEL_SANDBOX" && test -u "$CHROME_DEVEL_SANDBOX" || exit 1
           python -IB -m unittest discover -s tests -v
           python -IB tests/render_trial.py "$RUNNER_TEMP/trial"
           python -IB scripts/build.py
