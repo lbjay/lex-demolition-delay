@@ -1,0 +1,9 @@
+{
+  "name": "lex-demolition-delay",
+  "private": true,
+  "devDependencies": {
+    "@fontsource-variable/noto-sans": "5.3.1",
+    "@mermaid-js/mermaid-cli": "12.2.0",
+    "puppeteer": "25.19.0"
+  }
+}

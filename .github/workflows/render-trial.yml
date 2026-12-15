@@ -2,8 +2,7 @@ name: Document rendering trial
 
 on:
   push:
-    branches-ignore: [main]
-  pull_request:
+    branches: [rendering-trial]
 
 permissions:
   contents: read

@@ -1,0 +1,47 @@
+# Lexington demolition delay petition
+
+The working draft for Lexington’s 2027 Annual Town Meeting uses Markdown in `content/`. The proposed motion and its explanatory summary are separately authored. Both full versions of Chapter 19 are generated from the numbered motion and the verified reference text.
+
+## Build a preview
+
+Use Python 3.12, Node.js 24.11.1 and Poppler utilities (`poppler-utils` on Fedora and Ubuntu). The pinned browser needs its normal Linux runtime libraries and sandbox. Run these commands from the repository root.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --only-binary=:all: -r requirements.txt
+npm ci --ignore-scripts --no-audit --no-fund
+export PUPPETEER_CACHE_DIR="$PWD/node_modules/.cache/puppeteer"
+node_modules/.bin/puppeteer browsers install chrome-headless-shell
+python -IB -m unittest discover -s tests -v
+python -IB tests/render_trial.py "$(mktemp -d)/trial"
+python -IB scripts/build.py
+node tests/site.mjs
+```
+
+Open `dist/index.html` locally. The browser test serves only the preview on loopback and checks all 15 paths at phone and desktop widths. To save screenshots, pass an existing directory outside the site as the argument to `node tests/site.mjs`.
+
+The build validates a temporary tree before updating `dist/`. For an independent preview, pass `--output` with a new directory name. The local preview and CI use the same public inputs. Keep generated files out of commits.
+
+## Update a draft
+
+- Edit only the approved source. Keep the motion link-free. Each numbered instruction must match its target in `scripts/chapter.py`. Review that mapping and its tests when an instruction changes. Verify that the redline shows deletions in red strikethrough and additions in red, and that both readings reconstruct correctly.
+- Keep the article title and paragraphs in `warrant-article.md`. The summary title, introduction and six numbered sections supply the homepage and summary PDF. Update the appropriate date in `content/revisions.json` for a new revision. Keep unresolved choices visible.
+- Each chart file contains a title, an optional subtitle and one Mermaid block. A pinned browser renders the diagram once for the web image and searchable one-page PDF. Check both at normal size for clipped labels and misplaced arrows.
+- Review the two chart images, seven PDFs and four Word files alongside the page. Keep existing paths stable.
+
+## Verify the bylaw reference
+
+[Chapter 19 in the Town Code](https://ecode360.com/10420961) is the source of the ordered provisions in `references/chapter-19.json`. The date in `references/source.json` records the download. Check the applicable edition before changing the baseline.
+
+For an update, review the full original PDF, provision labels, history and transcription. Record the source URL, download date and SHA-256 hashes of the PDF and transcription in `references/source.json`. Verify the pair locally before committing either file.
+
+```sh
+python -IB scripts/check_reference.py /path/to/official-chapter-19.pdf
+```
+
+The comparison starts at the history note, omits page headers, footers and editor’s notes, normalizes quotes and spacing, and removes two footnote markers from article numbers. Review these assumptions when the edition changes. The normal build checks the transcription digest offline.
+
+## Review and publication
+
+All commits, branch previews and workflow logs must be suitable for public access. Review the full outgoing history before pushing. Branches and pull requests build a downloadable site artifact. Only a successful push to `main` can deploy its own validated site to GitHub Pages. Configure Pages to use GitHub Actions and restrict the `github-pages` environment to `main` before cutover. Obtain authorization before pushing or merging. After deployment verify the revision and downloads signed out against the file hashes in the build summary.

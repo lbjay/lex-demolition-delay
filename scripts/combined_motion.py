@@ -33,6 +33,8 @@ def parse(path: Path):
     lines = path.read_text(encoding="utf-8").splitlines()
     if not lines or not lines[0].startswith("Move that "):
         sys.exit(f"{path.name}: expected a motion opening")
+    if any(re.search(r"https?://|\]\(|<|\[\[", line) for line in lines):
+        raise ValueError("Motion must be link-free plain Markdown")
     steps = []
     quote = []
 
@@ -124,7 +126,11 @@ def footer(label, canvas, doc):
 def write_pair(base: Path, title: str, paragraphs: list[Paragraph], label: str):
     """Write both formats before ReportLab consumes the paragraph list."""
     write_docx(base.with_suffix(".docx"), title, paragraphs, label)
-    doc = SimpleDocTemplate(str(base.with_suffix(".pdf")), pagesize=letter, title=title,
+    write_pdf(base.with_suffix(".pdf"), title, paragraphs, label)
+
+
+def write_pdf(path, title, paragraphs, label):
+    doc = SimpleDocTemplate(str(path), pagesize=letter, title=title,
                             leftMargin=0.75 * inch, rightMargin=0.75 * inch,
                             topMargin=0.75 * inch, bottomMargin=0.85 * inch)
     on_page = partial(footer, label)
