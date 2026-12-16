@@ -39,8 +39,10 @@ def load_baseline(folder: Path):
     return blocks
 
 
-# Targets and operation types are reviewed here. Replacement prose comes from Markdown.
-TARGETS = (
+# Reviewed instruction headings. Each numbered instruction must use one of these, in any
+# order. Add a heading only after checking how amend() applies it to the baseline.
+# Paragraph counts, subsection letters and quoted text come from the motion.
+REVIEWED = {
     "In § 19-2, strike the definition of DEMOLITION and insert the following.",
     "In § 19-2, amend the definition of SIGNIFICANT BUILDING as follows.",
     "In § 19-2, insert the following definitions in alphabetical order.",
@@ -51,97 +53,259 @@ TARGETS = (
     "After § 19-3F, insert the following subsection.",
     "Strike § 19-8 in its entirety and insert the following.",
     "After § 19-8, insert the following section.",
-)
+}
+
+# Display only. When a replaced section keeps an old provision's wording in a new
+# subsection, show the two side by side instead of a separate deletion and insertion.
+PAIRED = {"19-8/1": "Prior to inclusion of "}
+
+REF = r"§ (\d+-\d+)([A-Z]?)((?:\(\d+\))?)"
 
 
-def extract(pattern, text):
+class MotionError(ValueError):
+    pass
+
+
+def extract(pattern, text, what="text"):
     match = re.fullmatch(pattern, text)
     if not match:
-        raise ValueError("Unexpected motion wording or label. Review amendment mapping.")
+        raise MotionError(f"Unexpected {what}: {text[:80]!r}")
     return match.groups()
 
 
+def ref_key(ref):
+    section, letter, number = extract(REF, ref, "provision reference")
+    return "/".join(filter(None, (section, letter + number)))
+
+
 def substitute(block, old, new=""):
-    if block.old.count(old) != 1 or block.new != block.old:
-        raise ValueError(f"Expected exactly one unchanged target in {block.key}")
-    block.new = block.old.replace(old, new)
+    if block.new is None or block.new.count(old) != 1:
+        raise MotionError(f"Expected “{old}” exactly once in {block.key}")
+    block.new = block.new.replace(old, new)
 
 
 def amend(chapter, steps):
-    """Modify a fresh baseline in place. Reject missing, extra or reordered operations."""
-    if tuple(step.text for step in steps) != TARGETS:
-        raise ValueError("Motion targets changed. Review the numbered instructions.")
-    blocks = {b.key: b for b in chapter}
+    """Modify a fresh baseline in place, one numbered instruction at a time."""
+    if not steps:
+        raise MotionError("The motion has no numbered instructions")
+    for n, step in enumerate(steps, 1):
+        try:
+            if step.text not in REVIEWED:
+                raise MotionError("Heading is not in REVIEWED in scripts/chapter.py. "
+                                  "Check how it applies before adding it.")
+            Instruction(chapter, step).apply()
+        except MotionError as error:
+            raise MotionError(f"Instruction {n} (“{step.text}”): {error}") from None
 
-    def insert(after, key, kind, label, text):
-        if key in blocks:
-            raise ValueError(f"Duplicate insertion at {key}")
+
+class Instruction:
+    def __init__(self, chapter, step):
+        self.chapter, self.step = chapter, step
+
+    # Lookup and insertion
+
+    def block(self, key):
+        found = [b for b in self.chapter if b.key == key]
+        if len(found) != 1:
+            raise MotionError(f"No single provision {key} in the baseline")
+        return found[0]
+
+    def unchanged(self, key):
+        block = self.block(key)
+        if block.new != block.old:
+            raise MotionError(f"{key} was already changed by an earlier instruction")
+        return block
+
+    def last_within(self, key):
+        """Return the last block of a provision, including its subparts and insertions."""
+        inside = [b for b in self.chapter
+                  if b.key == key or b.key.startswith((key + "/", key + "("))]
+        if not inside:
+            raise MotionError(f"No provision {key} in the baseline")
+        return inside[-1]
+
+    def insert(self, after, key, kind, label, text):
+        if any(b.key == key for b in self.chapter):
+            raise MotionError(f"{key} already exists")
         block = Block(key, kind, "", None, text, new_label=label)
-        chapter.insert(chapter.index(blocks[after]) + 1, block)
-        blocks[key] = block
-        return key
+        self.chapter.insert(self.chapter.index(after) + 1, block)
+        return block
 
-    def body(n):
-        return steps[n-1].paragraphs("alpha" if n in (2, 5) else "quote")
+    def quotes(self):
+        if not self.step.body or any(k != "quote" for k, _ in self.step.body):
+            raise MotionError("Expected only quoted paragraphs (lines starting with >)")
+        return [text for _, text in self.step.body]
 
-    demolition, = body(1)
-    blocks["19-2/DEMOLITION"].new, = extract(r"\*\*DEMOLITION\*\* — (.+)", demolition)
+    def items(self):
+        if not self.step.body or any(k != "alpha" for k, _ in self.step.body):
+            raise MotionError("Expected only lettered sub-steps (a., b., …)")
+        return [text for _, text in self.step.body]
 
-    a, b, c = body(2)
-    substitute(blocks["19-2/SB/A"], *extract(r"In paragraph A, strike “([^”]+)”\.", a))
-    substitute(blocks["19-2/SB/B"], *extract(
-        r"In paragraph B, strike “([^”]+)” and insert “([^”]+)”", b))
-    extract(r"Strike paragraph C in its entirety\.", c)
-    blocks["19-2/SB/C"].new = None
+    def definition(self, section, term):
+        found = [b for b in self.chapter if b.kind == "def" and b.key.startswith(section + "/")
+                 and term in (b.label, b.new_label)]
+        if len(found) != 1:
+            raise MotionError(f"No single definition of {term} in § {section}")
+        return found[0]
 
-    definitions = [
-        ("19-2/DEMOLITION BY NEGLECT", "DEMOLITION PERMIT"),
-        ("19-2/SB/C", "STATE INVENTORY"),
-        ("19-2/STATE INVENTORY", "SUBSTANTIAL PARTIAL DEMOLITION"),
-    ]
-    for (after, term), paragraph in zip(definitions, body(3), strict=True):
-        text, = extract(r"\*\*" + term + r"\*\* — (.+)", paragraph)
-        insert(after, "19-2/" + term, "def", term, text)
+    def def_items(self, definition):
+        start = self.chapter.index(definition) + 1
+        found = []
+        for block in self.chapter[start:]:
+            if block.kind != "def_item":
+                break
+            found.append(block)
+        return found
 
-    referral, = body(4)
-    blocks["19-3/A"].new, = extract(r"\*\*A\.\*\* (.+)", referral)
+    # Instruction forms
 
-    single, double = body(5)
-    substitute(blocks["19-3/C"], *extract(
-        r"In § 19-3C, strike “([^”]+)” and insert “([^”]+)” in its place\.", single))
-    change = extract(r"In § 19-3F\(1\) and § 19-3F\(2\), strike “([^”]+)” "
-                     r"in each paragraph and insert “([^”]+)” in its place\.", double)
-    for key in ("19-3/F(1)", "19-3/F(2)"):
-        substitute(blocks[key], *change)
+    def apply(self):
+        text = self.step.text
+        forms = (
+            (rf"In § (\d+-\d+), strike the definition of ([A-Z][A-Z ]+) and insert the following\.",
+             self.replace_definition),
+            (rf"In § (\d+-\d+), amend the definition of ([A-Z][A-Z ]+) as follows\.",
+             self.amend_definition),
+            (r"In § (\d+-\d+), insert the following definitions? in alphabetical order\.",
+             self.insert_definitions),
+            (r"In § (\d+-\d+), make the following substitutions\.", self.substitutions),
+            (rf"In § (\d+-\d+), strike Subsection ([A-Z]) and insert the following\.",
+             lambda section, letter: self.replace(f"{section}/{letter}")),
+            (rf"Strike ({REF}) and insert the following\.",
+             lambda ref, *_: self.replace(ref_key(ref))),
+            (rf"At the end of ({REF}), insert the following\.",
+             lambda ref, *_: self.append(ref_key(ref))),
+            (rf"Strike § (\d+-\d+) in its entirety and insert the following\.", self.replace_section),
+            (rf"After ({REF}), insert the following subsection\.",
+             lambda ref, *_: self.insert_subsection(ref_key(ref))),
+            (r"After § (\d+-\d+), insert the following section\.", self.insert_section),
+        )
+        for pattern, handler in forms:
+            if match := re.fullmatch(pattern, text):
+                return handler(*match.groups())
+        raise MotionError("Unsupported instruction form")
 
-    sentence, = body(6)
-    blocks["19-3/D"].new += " " + sentence
-    period, meaning = body(7)
-    text, = extract(r"\*\*\(3\)\*\* (.+)", period)
-    extract(r"For purposes of this paragraph \(3\), .+", meaning)
-    blocks["19-3/F(3)"].new = None
-    after = insert("19-3/F(3)", "19-3/F(3)/new", "num", "(3)", text)
-    after = insert(after, "19-3/F(3)/terms", "num", "", meaning)
+    def replace_definition(self, section, term):
+        paragraphs = self.quotes()
+        if len(paragraphs) != 1:
+            raise MotionError("Expected one quoted definition")
+        text = paragraphs[0]
+        block = self.definition(section, term)
+        if block.new != block.old:
+            raise MotionError(f"{term} was already changed by an earlier instruction")
+        block.new, = extract(r"\*\*" + re.escape(term) + r"\*\* — (.+)", text, "definition")
 
-    continuing, = body(8)
-    heading, text = extract(r"\*\*G\. (.+?)\*\* (.+)", continuing)
-    insert(after, "19-3/G", "sub", "G.", f"**{heading}** {text}")
+    def amend_definition(self, section, term):
+        items = {b.label.rstrip("."): b for b in self.def_items(self.definition(section, term))}
 
-    for n, section, letters in ((9, "19-8", "ABCDEF"), (10, "19-9", "ABC")):
-        title, *subsections = body(n)
-        heading, = extract(r"\*\*§ " + section + r"\. (.+)\*\*", title)
-        if n == 9:
-            blocks[section].new = heading
-            after = section
-        else:
-            after = insert("19-8/F", section, "section", "§ 19-9.", heading)
-        for letter, paragraph in zip(letters, subsections, strict=True):
-            text, = extract(r"\*\*" + letter + r"\.\*\* (.+)", paragraph)
-            if (section, letter) == ("19-8", "B"):
-                # Show the previous notice provision beside its replacement in B.
-                extract(r"Prior to inclusion of .+", text)
-                after = "19-8/1"
-                notice = blocks[after]
-                notice.kind, notice.new_label, notice.new = "sub", "B.", text
+        def paragraph(target):
+            letter, = extract(r"paragraph ([A-Z])", target, "paragraph reference")
+            if letter not in items:
+                raise MotionError(f"{term} has no paragraph {letter}")
+            return [items[letter]]
+
+        for text in self.items():
+            self.edit(text, r"paragraph [A-Z]", paragraph)
+
+    def substitutions(self, section):
+        def provisions(target):
+            keys = [ref_key(ref) for ref in re.split(r",? and |, ", target)]
+            if any(not key.startswith(section + "/") for key in keys):
+                raise MotionError(f"Substitution outside § {section}: {target}")
+            return [self.block(key) for key in keys]
+
+        one = r"§ \d+-\d+[A-Z]?(?:\(\d+\))?"
+        for text in self.items():
+            self.edit(text, rf"{one}(?:(?:,|,? and) {one})*", provisions)
+
+    def edit(self, text, target, resolve):
+        """Apply one lettered strike, strike-and-insert or deletion."""
+        if match := re.fullmatch(rf"Strike (?P<target>{target}) in its entirety\.", text):
+            for block in resolve(match["target"]):
+                if block.new != block.old:
+                    raise MotionError(f"{block.key} was already changed")
+                block.new = None
+            return
+        match = re.fullmatch(rf"In (?P<target>{target}), strike “(?P<old>[^”]+)”(?: in each paragraph)?"
+                             rf"(?: and insert “(?P<new>[^”]+)”(?: in its place)?)?\.?", text)
+        if not match:
+            raise MotionError(f"Unsupported sub-step: {text[:80]!r}")
+        for block in resolve(match["target"]):
+            substitute(block, match["old"], match["new"] or "")
+
+    def replace(self, key):
+        block = self.unchanged(key)
+        if self.last_within(key) is not block:
+            raise MotionError(f"{key} has subparts. Strike them explicitly or extend scripts/chapter.py")
+        first, *rest = self.quotes()
+        label = re.escape(block.label)
+        text, = extract(r"\*\*" + label + r"\*\* (.+)", first, f"opening for {block.label}")
+        if not rest:
+            block.new = text
+            return
+        block.new = None
+        after = self.insert(block, key + "/new", block.kind, block.label, text)
+        for i, paragraph in enumerate(rest, 2):
+            after = self.insert(after, f"{key}/new/{i}", block.kind, "", paragraph)
+
+    def append(self, key):
+        block = self.block(key)
+        if block.new is None:
+            raise MotionError(f"{key} was struck by an earlier instruction")
+        block.new += " " + " ".join(self.quotes())
+
+    def subsections(self, paragraphs):
+        letters = []
+        for i, paragraph in enumerate(paragraphs):
+            letter, text = extract(r"\*\*([A-Z])\.\*\* (.+)", paragraph, "subsection")
+            if letter != chr(65 + i):
+                raise MotionError(f"Expected subsection {chr(65 + i)}, found {letter}")
+            letters.append((letter, text))
+        return letters
+
+    def replace_section(self, section):
+        heading_block = self.unchanged(section)
+        title, *paragraphs = self.quotes()
+        heading_block.new, = extract(r"\*\*§ " + re.escape(section) + r"\. (.+)\*\*", title,
+                                     "section heading")
+        old = [b for b in self.chapter if b.key.startswith(section + "/")]
+        for block in old:
+            block.new = None
+        after = heading_block
+        for letter, text in self.subsections(paragraphs):
+            paired = next((b for b in old if b.new is None and PAIRED.get(b.key)
+                           and text.startswith(PAIRED[b.key])), None)
+            if paired:
+                paired.kind, paired.new_label, paired.new = "sub", letter + ".", text
+                after = paired
             else:
-                after = insert(after, f"{section}/{letter}", "sub", letter + ".", text)
+                after = self.insert(after, f"{section}/{letter}", "sub", letter + ".", text)
+
+    def insert_subsection(self, key):
+        first, *rest = self.quotes()
+        letter, heading, text = extract(r"\*\*([A-Z])\.(?: (.+?))?\*\* (.+)", first, "subsection")
+        section = key.split("/")[0]
+        if heading:
+            text = f"**{heading}** {text}"
+        after = self.insert(self.last_within(key), f"{section}/{letter}", "sub", letter + ".", text)
+        for i, paragraph in enumerate(rest, 2):
+            after = self.insert(after, f"{section}/{letter}/{i}", "sub", "", paragraph)
+
+    def insert_section(self, previous):
+        title, *paragraphs = self.quotes()
+        number, heading = extract(r"\*\*§ (\d+-\d+)\. (.+)\*\*", title, "section heading")
+        after = self.insert(self.last_within(previous), number, "section", f"§ {number}.", heading)
+        for letter, text in self.subsections(paragraphs):
+            after = self.insert(after, f"{number}/{letter}", "sub", letter + ".", text)
+
+    def insert_definitions(self, section):
+        for paragraph in self.quotes():
+            term, text = extract(r"\*\*([A-Z][A-Z ]+)\*\* — (.+)", paragraph, "definition")
+            defs = [b for b in self.chapter if b.kind == "def" and b.key.startswith(section + "/")]
+            if any(term in (b.label, b.new_label) for b in defs):
+                raise MotionError(f"{term} is already defined")
+            before = [b for b in defs if (b.new_label or b.label) < term]
+            if not before:
+                raise MotionError(f"{term} would be the first definition. Extend scripts/chapter.py")
+            anchor = (self.def_items(before[-1]) or [before[-1]])[-1]
+            self.insert(anchor, f"{section}/{term}", "def", term, text)
