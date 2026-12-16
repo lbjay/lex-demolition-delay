@@ -95,7 +95,8 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(by_key[key].new.count("Building Commissioner"),
                              1 + by_key[key].old.count("Building Commissioner"))
         self.assertEqual(by_key["19-8/1"].new_label, "B.")
-        self.assertIn("[notice period]", by_key["19-9/B"].new)
+        self.assertIn("19-8/D", by_key)
+        self.assertFalse(any(key.startswith("19-9") for key in by_key))
 
     def amend_edited(self, old, new, count=1):
         """Amend the baseline using the current motion with one Markdown edit."""
@@ -112,13 +113,14 @@ class BuildTests(unittest.TestCase):
 
     def test_structural_edits(self):
         motion = (ROOT / "content/motion.md").read_text()
-        section_8 = motion[motion.index("> **D.** When this section takes effect"):motion.index("\n\n10. ")]
-        by_key = self.amend_edited(section_8, "")
+        subsection_d = motion[motion.index("\n>\n> **D.** When this section takes effect"):]
+        by_key = self.amend_edited(subsection_d, "\n")
         self.assertNotIn("19-8/D", by_key)
-        self.assertIn("19-9/C", by_key)
+        self.assertIn("19-8/C", by_key)
 
-        by_key = self.amend_edited(motion[motion.index("\n\n10. "):], "\n")
-        self.assertFalse(any(key.startswith("19-9") for key in by_key))
+        by_key = self.amend_edited(motion[motion.index("\n\n9. "):], "\n")
+        self.assertEqual(by_key["19-8/1"].new, by_key["19-8/1"].old)
+        self.assertNotIn("19-8/A", by_key)
 
         first = motion[motion.index("   a. In paragraph A"):motion.index("   c. Strike paragraph C")]
         later = first[first.index("   b."):].replace("   b.", "   a.") + "   b."

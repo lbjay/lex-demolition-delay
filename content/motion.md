@@ -55,13 +55,3 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 > **C.** Inclusion takes effect when the Commission enters the building in the Cultural Resources Inventory with the date of entry and the number the state inventory assigns to the form under Subsection A.
 >
 > **D.** When this section takes effect, a building already listed in the Cultural Resources Inventory remains listed if a completed form in the state inventory identifies it. The form may cover the individual building or an area. Any other building already listed is removed on that date. A building removed under this subsection may be added again only under this section.
-
-10. After § 19-8, insert the following section.
-
-> **§ 19-9. Procedural regulations.**
->
-> **A.** The Commission may adopt regulations necessary to administer this bylaw. A regulation shall be consistent with this bylaw and may neither change its definitions, eligibility criteria or time periods nor impose a substantive condition on demolition beyond those established by this bylaw.
->
-> **B.** Before voting on a proposed regulation, the Commission shall publish the proposed text and notice of the time and place of a public hearing on the Town website at least **[notice period]** before the hearing. After hearing public comment, the Commission may vote to adopt the proposed regulation and submit it to the Select Board for approval. A regulation shall take effect only after approval by vote of the Select Board and publication of the approved text with Chapter 19 in the official online Town Code. The publication shall identify the dates of both votes and the effective date.
->
-> **C.** No regulation, policy, interpretation or other rule adopted by the Commission before the effective date of this section shall have binding effect under this bylaw unless adopted in accordance with this section.

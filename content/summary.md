@@ -1,6 +1,6 @@
 # Proposed Amendment to Lexington’s Demolition Delay Bylaw: Summary of Changes
 
-Lexington’s Demolition Delay Bylaw (Chapter 19 of the Town Code) requires the Historical Commission to hold a public hearing on applications to demolish buildings that meet the bylaw’s criteria for significance. If the Commission finds that demolition would harm Lexington’s historical or architectural heritage or resources, the bylaw delays issuance of the permit so alternatives can be explored. This citizens’ petition asks Town Meeting to amend the bylaw in the six ways summarized below. The full motion text and marked-up versions of Chapter 19 are available separately.
+Lexington’s Demolition Delay Bylaw (Chapter 19 of the Town Code) requires the Historical Commission to hold a public hearing on applications to demolish buildings that meet the bylaw’s criteria for significance. If the Commission finds that demolition would harm Lexington’s historical or architectural heritage or resources, the bylaw delays issuance of the permit so alternatives can be explored. This citizens’ petition asks Town Meeting to amend the bylaw in the five ways summarized below. The full motion text and marked-up versions of Chapter 19 are available separately.
 
 ## 1. A measurable definition of demolition
 
@@ -14,14 +14,10 @@ Under the amendment, buildings on Lexington's Cultural Resources Inventory conti
 
 The amendment adds a provision stating that the outcome of a Commission review follows the building, not the owner who applied. The owner, or any later owner, may carry out the demolition described in the application, or any part of it, without a new review, and a sale of the property does not restart a delay period. This right lasts three years from the date a demolition permit could first be issued, and continues beyond that if demolition has begun under a valid permit. Time spent in an appeal or court case about the permit or the review does not count toward the three years. The provision also applies to reviews completed before the amendment takes effect.
 
-## 4. A public process for Commission regulations
-
-The amendment adds a new section defining how the Historical Commission can adopt procedural regulations to administer the bylaw. Regulations must be consistent with the bylaw and may not change its definitions, eligibility criteria or time periods, or add conditions on demolition beyond those Town Meeting has set. Proposed regulations require public notice and a hearing, a Commission vote, and Select Board approval, and take effect only when published with Chapter 19 in the online Town Code.
-
-## 5. When the shorter 12-month delay applies to housing projects
+## 4. When the shorter 12-month delay applies to housing projects
 
 The bylaw allows a demolition permit for a building the Commission has voted to preserve to be delayed for up to 21 months, or 12 months if the lot has received certain approvals for multifamily housing or affordable (inclusionary) units. The amendment adds comprehensive permits to the qualifying approvals. Time since the Commission’s determination counts toward whichever period applies, including time before a qualifying approval is granted.
 
-## 6. Gender-neutral wording
+## 5. Gender-neutral wording
 
 The amendment replaces three references to the Building Commissioner as “he” with “the Building Commissioner.” It does not change the meaning or operation of the bylaw.

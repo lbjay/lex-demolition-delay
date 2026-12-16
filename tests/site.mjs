@@ -43,7 +43,7 @@ try {
       urls: [...document.querySelectorAll("link, a")].map(el => el.href),
     }));
     assert.ok(result.fits);
-    assert.equal(result.headings, 6);
+    assert.equal(result.headings, 5);
     assert.equal(result.images, 2);
     assert.equal(new Set(result.urls).size, 14);
     for (const href of [...result.urls, url + "index.html"]) {
