@@ -112,10 +112,9 @@ class BuildTests(unittest.TestCase):
 
     def test_structural_edits(self):
         motion = (ROOT / "content/motion.md").read_text()
-        section_8 = motion[motion.index("> **D.** The Commission may remove"):motion.index("\n\n10. ")]
+        section_8 = motion[motion.index("> **D.** When this section takes effect"):motion.index("\n\n10. ")]
         by_key = self.amend_edited(section_8, "")
         self.assertNotIn("19-8/D", by_key)
-        self.assertNotIn("19-8/E", by_key)
         self.assertIn("19-9/C", by_key)
 
         by_key = self.amend_edited(motion[motion.index("\n\n10. "):], "\n")

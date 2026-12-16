@@ -14,7 +14,7 @@ Instructions are identified by their headings because their numbers change. Char
 | § 19-3F(3) 12- and 21-month periods | Strike § 19-3F(3) | “the applicability of demolition delay periods” | 5 | `HOUSING`, `SHORT`, `LONG` | |
 | § 19-3G continuing effect of review | After § 19-3F, insert the following subsection | “the … continuing effect of Historical Commission determinations” | 3; 1 (prior review) | `PRIOR`, `KEEP`, `RELY` | |
 | § 19-8A–C inclusion in the Inventory | Strike § 19-8 in its entirety | “the process of inclusion of buildings on the Cultural Resources Inventory” | 2 | `LISTED` | All nodes; subtitle “Proposed § 19-8” |
-| § 19-8D–E removal from the Inventory | Strike § 19-8 in its entirety | Not named | Not described | | Subtitle “Proposed § 19-8” |
+| § 19-8D transition for existing Inventory listings | Strike § 19-8 in its entirety | Not named | Not described | | Subtitle “Proposed § 19-8” |
 | § 19-9 procedural regulations | After § 19-8, insert the following section | Not named | 4 | | |
 
 ## Other dependencies

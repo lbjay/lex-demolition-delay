@@ -54,7 +54,7 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 >
 > **C.** Inclusion takes effect when the Commission enters the building in the Cultural Resources Inventory with the date of entry and the number the state inventory assigns to the form under Subsection A.
 >
-> **E.** When this section takes effect, a building already listed in the Cultural Resources Inventory remains listed if a completed form in the state inventory identifies it. The form may cover the individual building or an area. Any other building already listed is removed on that date. A building removed under this subsection may be added again only under this section.
+> **D.** When this section takes effect, a building already listed in the Cultural Resources Inventory remains listed if a completed form in the state inventory identifies it. The form may cover the individual building or an area. Any other building already listed is removed on that date. A building removed under this subsection may be added again only under this section.
 
 10. After § 19-8, insert the following section.
 
