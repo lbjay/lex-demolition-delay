@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import chapter
 import combined_motion
+import compare
 import documents
 import validate
 import website
@@ -96,12 +97,64 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(by_key["19-8/1"].new_label, "B.")
         self.assertIn("[notice period]", by_key["19-9/B"].new)
 
-    def test_changed_targets_and_subparts(self):
-        for change in ("heading", "subpart"):
-            _, steps = combined_motion.parse(ROOT / "content/motion.md")
-            if change == "heading":
-                steps[3].text = steps[3].text.replace("Subsection A", "Subsection B")
-            else:
-                steps[1].body.pop(0)
-            with self.assertRaises(ValueError):
-                chapter.amend(chapter.load_baseline(ROOT / "references"), steps)
+    def amend_edited(self, old, new, count=1):
+        """Amend the baseline using the current motion with one Markdown edit."""
+        motion = (ROOT / "content/motion.md").read_text()
+        self.assertEqual(motion.count(old), count, old)
+        path = self.path / "motion.md"
+        path.write_text(motion.replace(old, new))
+        _, steps = combined_motion.parse(path)
+        blocks = chapter.load_baseline(ROOT / "references")
+        before = [b.reading(False) for b in blocks]
+        chapter.amend(blocks, steps)
+        self.assertEqual([b.reading(False) for b in blocks if b.old is not None], before)
+        return {b.key: b for b in blocks}
+
+    def test_structural_edits(self):
+        motion = (ROOT / "content/motion.md").read_text()
+        section_8 = motion[motion.index("> **E.** The Commission may remove"):motion.index("\n\n10. ")]
+        by_key = self.amend_edited(section_8, "")
+        self.assertNotIn("19-8/E", by_key)
+        self.assertIn("19-9/C", by_key)
+
+        by_key = self.amend_edited(motion[motion.index("\n\n10. "):], "\n")
+        self.assertFalse(any(key.startswith("19-9") for key in by_key))
+
+        first = motion[motion.index("   a. In paragraph A"):motion.index("   c. Strike paragraph C")]
+        later = first[first.index("   b."):].replace("   b.", "   a.") + "   b."
+        by_key = self.amend_edited(first + "   c.", later)
+        self.assertEqual(by_key["19-2/SB/A"].new, by_key["19-2/SB/A"].old)
+        self.assertIsNone(by_key["19-2/SB/C"].new)
+
+        by_key = self.amend_edited("> **B.** Prior to inclusion of", "> **B.** Before inclusion of")
+        self.assertIsNone(by_key["19-8/1"].new)
+        self.assertTrue(by_key["19-8/B"].new.startswith("Before inclusion"))
+
+    def test_rejected_edits(self):
+        cases = {
+            "not in REVIEWED": ("strike Subsection A and", "strike Subsection B and"),
+            "exactly once": ("strike “if he has not received”", "strike “if she has not received”"),
+            "Expected subsection C": ("> **C.** The Commission shall not add", "> **D.** The Commission shall not add"),
+            "already defined": ("> **STATE INVENTORY** —", "> **DEMOLITION** —"),
+        }
+        for message, (old, new) in cases.items():
+            with self.subTest(message), self.assertRaisesRegex(ValueError, rf"Instruction \d+ .*{message}"):
+                self.amend_edited(old, new)
+
+    def test_revision_date_warnings(self):
+        roots = []
+        for name, article, draft in (("base", "a", "2026-12-14"), ("head", "b", "2026-12-14")):
+            root = self.path / name
+            (root / "content").mkdir(parents=True)
+            (root / "references").mkdir()
+            (root / "content/warrant-article.md").write_text(article)
+            (root / "content/motion.md").write_text(name)
+            (root / "content/revisions.json").write_text(
+                f'{{"draft": "{draft}", "article": "2026-12-15"}}')
+            roots.append(root)
+        sources = compare.changed_sources(*roots)
+        self.assertEqual(sources, ["content/motion.md", "content/warrant-article.md"])
+        warnings = compare.date_warnings(*roots, sources)
+        self.assertEqual(len(warnings), 2)
+        (roots[1] / "content/revisions.json").write_text('{"draft": "2026-12-16", "article": "2026-12-16"}')
+        self.assertEqual(compare.date_warnings(*roots, compare.changed_sources(*roots)), [])
