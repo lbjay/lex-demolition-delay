@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import chapter
 import combined_motion
+import compare
 import documents
 import validate
 import website
@@ -139,3 +140,21 @@ class BuildTests(unittest.TestCase):
         for message, (old, new) in cases.items():
             with self.subTest(message), self.assertRaisesRegex(ValueError, rf"Instruction \d+ .*{message}"):
                 self.amend_edited(old, new)
+
+    def test_revision_date_warnings(self):
+        roots = []
+        for name, article, draft in (("base", "a", "2026-12-14"), ("head", "b", "2026-12-14")):
+            root = self.path / name
+            (root / "content").mkdir(parents=True)
+            (root / "references").mkdir()
+            (root / "content/warrant-article.md").write_text(article)
+            (root / "content/motion.md").write_text(name)
+            (root / "content/revisions.json").write_text(
+                f'{{"draft": "{draft}", "article": "2026-12-15"}}')
+            roots.append(root)
+        sources = compare.changed_sources(*roots)
+        self.assertEqual(sources, ["content/motion.md", "content/warrant-article.md"])
+        warnings = compare.date_warnings(*roots, sources)
+        self.assertEqual(len(warnings), 2)
+        (roots[1] / "content/revisions.json").write_text('{"draft": "2026-12-16", "article": "2026-12-16"}')
+        self.assertEqual(compare.date_warnings(*roots, compare.changed_sources(*roots)), [])
