@@ -112,8 +112,9 @@ class BuildTests(unittest.TestCase):
 
     def test_structural_edits(self):
         motion = (ROOT / "content/motion.md").read_text()
-        section_8 = motion[motion.index("> **E.** The Commission may remove"):motion.index("\n\n10. ")]
+        section_8 = motion[motion.index("> **D.** The Commission may remove"):motion.index("\n\n10. ")]
         by_key = self.amend_edited(section_8, "")
+        self.assertNotIn("19-8/D", by_key)
         self.assertNotIn("19-8/E", by_key)
         self.assertIn("19-9/C", by_key)
 
@@ -134,7 +135,7 @@ class BuildTests(unittest.TestCase):
         cases = {
             "not in REVIEWED": ("strike Subsection A and", "strike Subsection B and"),
             "exactly once": ("strike “if he has not received”", "strike “if she has not received”"),
-            "Expected subsection C": ("> **C.** The Commission shall not add", "> **D.** The Commission shall not add"),
+            "Expected subsection C": ("> **C.** Inclusion takes effect", "> **D.** Inclusion takes effect"),
             "already defined": ("> **STATE INVENTORY** —", "> **DEMOLITION** —"),
         }
         for message, (old, new) in cases.items():

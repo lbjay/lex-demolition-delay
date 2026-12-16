@@ -8,7 +8,7 @@ The amendment replaces the current definition of demolition with one that is mor
 
 ## 2. A higher bar for adding buildings to the Inventory
 
-Under the amendment, buildings on Lexington's Cultural Resources Inventory continue to be protected by demolition delay, but inclusion on the Inventory follows a more rigorous process. New local listings require that, prior to a commission vote, a completed individual building form exists in the state inventory and that the owner be given written 21-day notice and a copy of the state inventory form. When reviewing a demolition proposal, the Commission must consider only the building’s historical or architectural significance and what would be lost through demolition. The design and use of any proposed replacement play no part in that decision. Town-owned buildings remain eligible for the state inventory but cannot be added to the local Inventory.
+Under the amendment, buildings on Lexington's Cultural Resources Inventory continue to be protected by demolition delay, but inclusion on the Inventory follows a more rigorous process. New local listings require that, prior to a commission vote, a completed individual building form exists in the state inventory and that the owner be given written 21-day notice and a copy of the state inventory form. When reviewing a demolition proposal, the Commission must consider only the building’s historical or architectural significance and what would be lost through demolition. The design and use of any proposed replacement play no part in that decision.
 
 ## 3. Review decisions stay with the building
 

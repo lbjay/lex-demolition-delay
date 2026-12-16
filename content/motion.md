@@ -52,13 +52,9 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 >
 > **B.** Prior to inclusion of a building or portion thereof in the Cultural Resources Inventory, the Commission shall provide advance written notice, sent no less than 21 (twenty-one) days before the meeting to the address of the owner of record of said property, as maintained in the Assessor’s office. Said notice shall include the date of the meeting at which the Commission will deliberate on inclusion of said building in the Cultural Resources Inventory. Said notice shall also include a copy of the form required under Subsection A.
 >
-> **C.** The Commission shall not add a Town-owned building to the Cultural Resources Inventory. Nothing in this section limits the preparation or submission of inventory forms or the inclusion of any building in the state inventory.
+> **C.** Inclusion takes effect when the Commission enters the building in the Cultural Resources Inventory with the date of entry and the number the state inventory assigns to the form under Subsection A.
 >
-> **D.** Inclusion takes effect when the Commission enters the building in the Cultural Resources Inventory with the date of entry and the number the state inventory assigns to the form under Subsection A.
->
-> **E.** The Commission may remove a building from the Cultural Resources Inventory, at the request of the owner or on its own initiative, by vote after a public hearing, if it finds that the building is not historically or architecturally significant as described in Subsection A.
->
-> **F.** When this section takes effect, a building already listed in the Cultural Resources Inventory remains listed if a completed form in the state inventory identifies it. The form may cover the individual building or an area. Any other building already listed is removed on that date. A building removed under this subsection may be added again only under this section.
+> **E.** When this section takes effect, a building already listed in the Cultural Resources Inventory remains listed if a completed form in the state inventory identifies it. The form may cover the individual building or an area. Any other building already listed is removed on that date. A building removed under this subsection may be added again only under this section.
 
 10. After § 19-8, insert the following section.
 
