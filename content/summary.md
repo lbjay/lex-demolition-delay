@@ -1,6 +1,6 @@
 # Proposed Amendment to Lexington’s Demolition Delay Bylaw: Summary of Changes
 
-Lexington’s Demolition Delay Bylaw (Chapter 19 of the Town Code) requires the Historical Commission to hold a public hearing on applications to demolish buildings that meet the bylaw’s criteria for significance. If the Commission finds that demolition would harm Lexington’s historical or architectural heritage or resources, the bylaw delays issuance of the permit so alternatives can be explored. This citizens’ petition asks Town Meeting to amend the bylaw in the four ways summarized below. The full motion text and marked-up versions of Chapter 19 are available separately.
+Lexington’s Demolition Delay Bylaw (Chapter 19 of the Town Code) requires the Historical Commission to hold a public hearing on applications to demolish buildings that meet the bylaw’s criteria for significance. If the Commission finds that demolition would harm Lexington’s historical or architectural heritage or resources, the bylaw delays issuance of the permit so alternatives can be explored. This citizens’ petition asks Town Meeting to amend the bylaw in the two ways summarized below. The full motion text and marked-up versions of Chapter 19 are available separately.
 
 ## 1. A measurable definition of demolition
 
@@ -8,12 +8,4 @@ The amendment replaces the current definition of demolition with one that is mor
 
 ## 2. A higher bar for adding buildings to the Inventory
 
-Under the amendment, buildings on Lexington's Cultural Resources Inventory continue to be protected by demolition delay, but inclusion on the Inventory follows a more rigorous process. New local listings require that, prior to a commission vote, a completed individual building form exists in the state inventory and that the owner be given written 21-day notice and a copy of the state inventory form. When reviewing a demolition proposal, the Commission must consider only the building’s historical or architectural significance and what would be lost through demolition. The design and use of any proposed replacement play no part in that decision.
-
-## 3. When the shorter 12-month delay applies to housing projects
-
-The bylaw allows a demolition permit for a building the Commission has voted to preserve to be delayed for up to 21 months, or 12 months if the lot has received certain approvals for multifamily housing or affordable (inclusionary) units. The amendment adds comprehensive permits to the qualifying approvals. Time since the Commission’s determination counts toward whichever period applies, including time before a qualifying approval is granted.
-
-## 4. Gender-neutral wording
-
-The amendment replaces three references to the Building Commissioner as “he” with “the Building Commissioner.” It does not change the meaning or operation of the bylaw.
+Under the amendment, buildings on Lexington's Cultural Resources Inventory continue to be protected by demolition delay, but inclusion on the Inventory follows a more rigorous process. New local listings require that, prior to a commission vote, a completed individual building form exists in the state inventory and that the owner be given written 21-day notice and a copy of the state inventory form.

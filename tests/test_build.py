@@ -91,9 +91,8 @@ class BuildTests(unittest.TestCase):
         self.assertIsNone(by_key["19-2/SB/C"].new)
         self.assertNotIn("pending application", by_key["19-2/SB/A"].new)
         self.assertTrue(by_key["19-2/SB/B"].new.endswith("under § 19-8."))
-        for key in ("19-3/C", "19-3/F(1)", "19-3/F(2)"):
-            self.assertEqual(by_key[key].new.count("Building Commissioner"),
-                             1 + by_key[key].old.count("Building Commissioner"))
+        changed = {b.key for b in blocks if b.key.startswith("19-3/") and b.new != b.old}
+        self.assertEqual(changed, {"19-3/A"})
         self.assertEqual(by_key["19-8/1"].new_label, "B.")
         self.assertIn("19-8/D", by_key)
         self.assertFalse(any(key.startswith("19-9") for key in by_key))
@@ -136,7 +135,7 @@ class BuildTests(unittest.TestCase):
     def test_rejected_edits(self):
         cases = {
             "not in REVIEWED": ("strike Subsection A and", "strike Subsection B and"),
-            "exactly once": ("strike “if he has not received”", "strike “if she has not received”"),
+            "exactly once": ("strike “prepared by the Commission", "strike “prepared by the Board"),
             "Expected subsection C": ("> **C.** Inclusion takes effect", "> **D.** Inclusion takes effect"),
             "already defined": ("> **STATE INVENTORY** —", "> **DEMOLITION** —"),
         }

@@ -24,23 +24,7 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
 > **A.** Upon receipt of an application for a demolition permit for a significant building the Building Commissioner shall forward a copy thereof to the Commission. No demolition permit shall be issued at that time. For purposes of this section, whether a building is a significant building is determined as of the date the Building Commissioner receives the application.
 
-5. In § 19-3, make the following substitutions.
-
-   a. In § 19-3C, strike “if he has not received” and insert “if the Building Commissioner has not received” in its place.
-
-   b. In § 19-3F(1) and § 19-3F(2), strike “He receives written notice” in each paragraph and insert “The Building Commissioner receives written notice” in its place.
-
-6. At the end of § 19-3D, insert the following.
-
-> In making a determination under Subsection C or D, the Commission shall consider only the historical or architectural significance of the building and the loss of that significance that would result from the proposed demolition. The Commission shall not consider the design or use of any proposed replacement or new construction on the lot.
-
-7. Strike § 19-3F(3) and insert the following.
-
-> **(3)** The applicable period has elapsed since the date of the Commission’s determination under Subsection D. The applicable period is 12 months if site plan approval, a special permit, a comprehensive permit under G.L. c. 40B, §§ 20–23, or a building permit has been granted for the creation of multifamily housing or inclusionary dwelling units on the lot for which the demolition permit is requested. Otherwise, the applicable period is 21 months. Time elapsed since the Commission’s determination counts toward the applicable period, including any time before such approval or permit is granted.
->
-> For purposes of this paragraph (3), “multifamily housing” and “inclusionary dwelling unit” have the meanings given in § 135-10.1.
-
-8. Strike § 19-8 in its entirety and insert the following.
+5. Strike § 19-8 in its entirety and insert the following.
 
 > **§ 19-8. Cultural Resources Inventory.**
 >
