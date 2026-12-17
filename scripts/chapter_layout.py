@@ -11,16 +11,16 @@ from reportlab.platypus import Paragraph
 from combined_motion import markup
 
 
-def red(content):
-    return f'<font color="#b00020">{content}</font>'
+def highlighted(content):
+    return f'<font backColor="#fff2a8">{content}</font>'
 
 
 def deleted(text):
-    return red(f"<strike>{html.escape(text)}</strike>")
+    return f'<font color="#b00020"><strike>{html.escape(text)}</strike></font>'
 
 
 def added(text):
-    return red(html.escape(text))
+    return highlighted(html.escape(text))
 
 
 def tokens(text):
@@ -116,7 +116,7 @@ def redline_paragraph(block, s):
     history = history_markup(block.history, kind)
     if block.old is None:
         label = html.escape(block.new_label)
-        return Paragraph(red(compose(block, label, markup(block.new), kind)), s[kind])
+        return Paragraph(highlighted(compose(block, label, markup(block.new), kind)), s[kind])
     if block.new is None:
         plain = f"{block.label} — {block.old}" if kind == "def" else f"{block.label} {block.old}".strip()
         text = deleted(f"{plain} {block.history}".strip())

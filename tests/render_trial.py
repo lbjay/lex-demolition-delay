@@ -11,7 +11,9 @@ from reportlab.platypus import Paragraph
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
-from combined_motion import markup, parse, story, styles, write_pair
+from chapter import Block
+from chapter_layout import redline_paragraph
+from combined_motion import parse, story, styles, write_pair
 from docx_story import W_NS
 
 HEADING = "RENDERING TEST / FICTIONAL EXAMPLE"
@@ -45,10 +47,10 @@ def render(directory):
     redline = [
         Paragraph(HEADING, s["kicker"]),
         Paragraph("Example redline", s["title"]),
-        Paragraph(f'§ 1. Meet on <font color="#{RED}"><strike>{markup(old)}</strike></font> '
-                  f'<font color="#{RED}">{markup(new)}</font> at noon.', s["step"]),
-        Paragraph(f'<font color="#{RED}"><strike>§ 2. Reply promptly.</strike></font>', s["step"]),
-        Paragraph(f'<font color="#{RED}">{markup(replacement)}</font>', s["step"]),
+        redline_paragraph(Block("1", "step", "§ 1.", f"Meet on {old} at noon.",
+                                f"Meet on {new} at noon.", new_label="§ 1."), s),
+        redline_paragraph(Block("2", "step", "§ 2.", "Reply promptly.", None), s),
+        redline_paragraph(Block("3", "step", "", None, replacement), s),
     ]
     directory.mkdir()
     write_pair(directory / "motion", "Example motion", motion, LABEL)
@@ -77,19 +79,22 @@ def validate(directory):
                 HEADING, "Example redline", "§ 1. Meet on Monday Friday at noon.",
                 "§ 2. Reply promptly.", "§ 2. Notice — Give members [notice period] to reply.",
             ], "Redline content changed")
-            for strike, expected in [
-                (True, "Monday§ 2. Reply promptly."),
-                (False, "Friday§ 2. Notice — Give members [notice period] to reply."),
-            ]:
-                marked = []
-                for run in doc.iter(W + "r"):
-                    color = run.find(f"{W}rPr/{W}color")
-                    red = color is not None and color.get(W + "val") == RED
-                    struck = run.find(f"{W}rPr/{W}strike") is not None
-                    check(not struck or red, "Deletion lost its red color")
-                    if red and struck == strike:
-                        marked.append("".join(run.itertext()))
-                check("".join(marked) == expected, "Incorrect DOCX redline formatting")
+            deleted, added = [], []
+            for run in doc.iter(W + "r"):
+                color = run.find(f"{W}rPr/{W}color")
+                struck = run.find(f"{W}rPr/{W}strike") is not None
+                shading = run.find(f"{W}rPr/{W}shd")
+                check((color is not None and color.get(W + "val") == RED) == struck,
+                      "Incorrect DOCX deletion color")
+                if struck:
+                    deleted.append("".join(run.itertext()))
+                if shading is not None:
+                    check(color is None and shading.get(W + "fill") == "FFF2A8",
+                          "Incorrect DOCX addition colors")
+                    added.append("".join(run.itertext()))
+            check("".join(deleted) == "Monday§ 2. Reply promptly.", "Incorrect DOCX deletions")
+            check("".join(added) == "Friday§ 2. Notice — Give members [notice period] to reply.",
+                  "Incorrect DOCX additions")
         pdf = directory / f"{name}.pdf"
         text = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], encoding="utf-8")
         check(normalize(text) == normalize(" ".join([*paragraphs, LABEL, "Page 1"])),
@@ -102,9 +107,10 @@ def validate(directory):
                          if font.get("color", "").upper() == "#" + RED}
             red_text = " ".join("".join(t.itertext()) for t in page.iter("text")
                                 if t.get("font") in red_fonts)
-            check(normalize(red_text) == "Monday Friday § 2. Reply promptly. "
-                  "§ 2. Notice — Give members [notice period] to reply.",
+            check(normalize(red_text) == "Monday § 2. Reply promptly.",
                   "Incorrect PDF redline coloring")
+            pixels = subprocess.check_output(["pdftoppm", "-r", "72", str(pdf)])
+            check(bytes.fromhex("FFF2A8") in pixels, "Missing yellow PDF highlight")
 
 
 if __name__ == "__main__":

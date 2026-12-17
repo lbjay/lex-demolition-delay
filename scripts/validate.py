@@ -116,8 +116,13 @@ def projection(paragraph, amended):
         color = run.find(f"{W}rPr/{W}color")
         red = color is not None and color.get(W + "val") == "B00020"
         struck = run.find(f"{W}rPr/{W}strike") is not None
-        check(not struck or red, "Struck text must be red")
-        if not red or struck != amended:
+        shading = run.find(f"{W}rPr/{W}shd")
+        added = shading is not None
+        check(struck == red, "Only deletions must be red and struck through")
+        if added:
+            check(not struck and shading.get(W + "fill") == "FFF2A8",
+                  "Only additions may have yellow shading")
+        if not (struck if amended else added):
             parts.append("".join(run.itertext()))
     return "".join(parts)
 
