@@ -89,20 +89,28 @@ class BuildTests(unittest.TestCase):
         self.assertEqual([b.reading(False) for b in blocks if b.old is not None], before)
         by_key = {b.key: b for b in blocks}
         self.assertIsNone(by_key["19-2/SB/C"].new)
-        self.assertNotIn("pending application", by_key["19-2/SB/A"].new)
-        self.assertTrue(by_key["19-2/SB/B"].new.endswith("under § 19-8."))
+        self.assertEqual(by_key["19-2/SB/A"].new, by_key["19-2/SB/A"].old)
+        self.assertEqual(
+            by_key["19-2/SB/B"].new,
+            "Is included in the Cultural Resources Inventory prepared by the Commission "
+            "and is identified on a completed form in the state inventory.",
+        )
         changed = {b.key for b in blocks if b.key.startswith("19-3/") and b.new != b.old}
         self.assertEqual(changed, {"19-3/A"})
-        self.assertEqual(by_key["19-8/1"].new_label, "B.")
-        self.assertIn("19-8/D", by_key)
+        for block in blocks:
+            if block.key == "19-8" or block.key.startswith("19-8/"):
+                self.assertEqual(block.reading(True), block.reading(False))
         self.assertFalse(any(key.startswith("19-9") for key in by_key))
 
     def amend_edited(self, old, new, count=1):
         """Amend the baseline using the current motion with one Markdown edit."""
         motion = (ROOT / "content/motion.md").read_text()
         self.assertEqual(motion.count(old), count, old)
+        return self.apply_motion(motion.replace(old, new))
+
+    def apply_motion(self, motion):
         path = self.path / "motion.md"
-        path.write_text(motion.replace(old, new))
+        path.write_text(motion)
         _, steps = combined_motion.parse(path)
         blocks = chapter.load_baseline(ROOT / "references")
         before = [b.reading(False) for b in blocks]
@@ -112,31 +120,38 @@ class BuildTests(unittest.TestCase):
 
     def test_structural_edits(self):
         motion = (ROOT / "content/motion.md").read_text()
-        subsection_d = motion[motion.index("\n>\n> **D.** When this section takes effect"):]
-        by_key = self.amend_edited(subsection_d, "\n")
-        self.assertNotIn("19-8/D", by_key)
-        self.assertIn("19-8/C", by_key)
-
-        inventory_start = motion.rindex("\n\n", 0, motion.index("Strike § 19-8 in its entirety"))
-        by_key = self.amend_edited(motion[inventory_start:], "\n")
-        self.assertEqual(by_key["19-8/1"].new, by_key["19-8/1"].old)
-        self.assertNotIn("19-8/A", by_key)
-
-        first = motion[motion.index("   a. In paragraph A"):motion.index("   c. Strike paragraph C")]
-        later = first[first.index("   b."):].replace("   b.", "   a.") + "   b."
-        by_key = self.amend_edited(first + "   c.", later)
-        self.assertEqual(by_key["19-2/SB/A"].new, by_key["19-2/SB/A"].old)
+        first = motion[motion.index("   a. In paragraph B"):motion.index("   b. Strike paragraph C")]
+        by_key = self.amend_edited(first + "   b.", "   a.")
+        self.assertEqual(by_key["19-2/SB/B"].new, by_key["19-2/SB/B"].old)
         self.assertIsNone(by_key["19-2/SB/C"].new)
 
-        by_key = self.amend_edited("> **B.** Prior to inclusion of", "> **B.** Before inclusion of")
+    def test_section_replacement(self):
+        motion = """Move that the Town amend Chapter 19.
+
+1. Strike § 19-8 in its entirety and insert the following.
+
+> **§ 19-8. Example.**
+>
+> **A.** Example provision.
+>
+> **B.** Prior to inclusion of a building, give notice.
+>
+> **C.** Record the date.
+"""
+        by_key = self.apply_motion(motion)
+        self.assertEqual(by_key["19-8/1"].new_label, "B.")
+        self.assertIn("19-8/C", by_key)
+        with self.assertRaisesRegex(ValueError, "Expected subsection C"):
+            self.apply_motion(motion.replace("**C.**", "**D.**"))
+
+        by_key = self.apply_motion(motion.replace("Prior to inclusion of", "Before inclusion of"))
         self.assertIsNone(by_key["19-8/1"].new)
         self.assertTrue(by_key["19-8/B"].new.startswith("Before inclusion"))
 
     def test_rejected_edits(self):
         cases = {
             "not in REVIEWED": ("strike Subsection A and", "strike Subsection B and"),
-            "exactly once": ("strike “prepared by the Commission", "strike “prepared by the Board"),
-            "Expected subsection C": ("> **C.** Inclusion takes effect", "> **D.** Inclusion takes effect"),
+            "exactly once": ("strike “including those buildings", "strike “including those sites"),
             "already defined": ("> **STATE INVENTORY** —", "> **DEMOLITION** —"),
         }
         for message, (old, new) in cases.items():

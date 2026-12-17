@@ -6,11 +6,9 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
 2. In § 19-2, amend the definition of SIGNIFICANT BUILDING as follows.
 
-   a. In paragraph A, strike “, or is the subject of a pending application for listing on said National Register”.
+   a. In paragraph B, strike “including those buildings listed for which complete surveys may be pending; or” and insert “and is identified on a completed form in the state inventory.”
 
-   b. In paragraph B, strike “prepared by the Commission including those buildings listed for which complete surveys may be pending; or” and insert “under § 19-8.”
-
-   c. Strike paragraph C in its entirety.
+   b. Strike paragraph C in its entirety.
 
 3. In § 19-2, insert the following definitions in alphabetical order.
 
@@ -23,15 +21,3 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 4. In § 19-3, strike Subsection A and insert the following.
 
 > **A.** Upon receipt of an application for a demolition permit for a significant building the Building Commissioner shall forward a copy thereof to the Commission. No demolition permit shall be issued at that time. For purposes of this section, whether a building is a significant building is determined as of the date the Building Commissioner receives the application.
-
-5. Strike § 19-8 in its entirety and insert the following.
-
-> **§ 19-8. Cultural Resources Inventory.**
->
-> **A.** The Lexington Historical Commission may vote to add a building to the Cultural Resources Inventory only after the Massachusetts Historical Commission has included a completed individual building form for it in the state inventory. The Lexington Historical Commission must also find the building historically or architecturally significant in terms of period, style, method of building construction, or association with a famous architect or builder. If only a portion of a building is proposed for inclusion, the individual building form shall cover the building, and both the notice and the Inventory entry shall identify that portion.
->
-> **B.** Prior to inclusion of a building or portion thereof in the Cultural Resources Inventory, the Commission shall provide advance written notice, sent no less than 21 (twenty-one) days before the meeting to the address of the owner of record of said property, as maintained in the Assessor’s office. Said notice shall include the date of the meeting at which the Commission will deliberate on inclusion of said building in the Cultural Resources Inventory. Said notice shall also include a copy of the form required under Subsection A.
->
-> **C.** Inclusion takes effect when the Commission enters the building in the Cultural Resources Inventory with the date of entry and the number the state inventory assigns to the form under Subsection A.
->
-> **D.** When this section takes effect, a building already listed in the Cultural Resources Inventory remains listed if a completed form in the state inventory identifies it. The form may cover the individual building or an area. Any other building already listed is removed on that date. A building removed under this subsection may be added again only under this section.

@@ -17,8 +17,8 @@ from combined_motion import markup
 CHARTS = {
     "flowchart": ("flowchart.jpg", "One-page process flow chart",
                   "Open the proposed demolition review process from application to permit issuance"),
-    "inventory-flowchart": ("inventory-flowchart.png", "Cultural Resources Inventory flow chart",
-                            "Open the proposed Inventory listing process from documentation to vote"),
+    "inventory-flowchart": ("inventory-flowchart.png", "Significant building flow chart",
+                            "Open the National Register and Inventory criteria for a significant building"),
 }
 FORMAL = {
     "article": "Warrant article", "motion": "Motion",

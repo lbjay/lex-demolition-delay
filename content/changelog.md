@@ -1,5 +1,7 @@
 # Revision history
 
+**December 17, 2026** — Restored the existing National Register criteria and withdrew the proposed amendments to § 19-8. Required a completed state inventory form for local listings to qualify for demolition review, preserving the existing process for adding buildings to the Inventory.
+
 **December 16, 2026** — Removed the proposed exclusion of Town-owned buildings from the Cultural Resources Inventory so that the same listing criteria apply regardless of ownership.
 
 **December 16, 2026** — Removed the proposed procedure for removing individual buildings from the Cultural Resources Inventory by Commission vote. The transition provisions for existing listings remain unchanged.

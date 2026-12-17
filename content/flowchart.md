@@ -3,8 +3,9 @@
 ```mermaid
 %%{init: {"layout":"dagre","theme":"base","themeVariables":{"fontFamily":"Noto Sans ExtraCondensed","fontSize":"17px","lineColor":"#344d60","edgeLabelBackground":"#ffffff","primaryTextColor":"#162e44"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":26,"padding":5,"wrappingWidth":520}}}%%
 flowchart TD
-    FILE(["Building Commissioner receives the application"])
-    LISTED["On that date, is the building or portion listed<br/>on the National Register, within a listed area,<br/>or in Lexington’s Cultural Resources Inventory?"]
+    FILE(["Building Commissioner receives the application<br/>for work outside a Historic District or<br/>Neighborhood Conservation District"])
+    LISTED["On that date, is the building or portion listed on the<br/>National Register, within a listed area or the subject<br/>of a pending application for National Register listing?"]
+    LOCAL["On that date, is it on Lexington’s Cultural Resources<br/>Inventory and identified on a completed form<br/>in the state inventory?"]
     WORK["Does the Building Commissioner classify<br/>the work as demolition under § 19-2?"]
     OUT(["No Commission review under § 19-3"])
     SKIP(["No referral under § 19-3A"])
@@ -19,8 +20,10 @@ flowchart TD
     ISSUE(["The Building Commissioner may issue the permit<br/>if all other requirements are met."])
 
     FILE --> LISTED
-    LISTED -->|No| OUT
     LISTED -->|Yes| WORK
+    LISTED -->|No| LOCAL
+    LOCAL -->|Yes| WORK
+    LOCAL -->|No| OUT
     WORK -->|No| SKIP
     WORK -->|Yes| REFER
     REFER --> HARM
@@ -41,7 +44,7 @@ flowchart TD
     classDef delay fill:#fff6e4,stroke:#ad6a18,color:#633705
     classDef result fill:#ebf9f4,stroke:#26745d,color:#124d3b
     class FILE start
-    class LISTED,WORK,HARM,EARLY,HOUSING question
+    class LISTED,LOCAL,WORK,HARM,EARLY,HOUSING question
     class REFER,CLEAR step
     class HOLD,SHORT,LONG delay
     class OUT,SKIP,ISSUE result
