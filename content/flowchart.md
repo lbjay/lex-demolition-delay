@@ -8,8 +8,6 @@ flowchart TD
     WORK["Does the Building Commissioner classify<br/>the work as demolition under § 19-2?"]
     OUT(["No Commission review under § 19-3"])
     SKIP(["No referral under § 19-3A"])
-    PRIOR["Does a prior review still cover this work under § 19-3G?"]
-    KEEP["No new hearing.<br/>Is the original delay still running?"]
     REFER["Commissioner refers the case and withholds the permit.<br/>Commission gives notice and holds a public hearing."]
     HARM["Would demolition harm the Town’s historical<br/>or architectural heritage or resources?"]
     CLEAR["Commission gives notice within<br/>10 days of its finding (§ 19-3C)."]
@@ -19,21 +17,16 @@ flowchart TD
     SHORT["12 months from the finding"]
     LONG["21 months from the finding"]
     ISSUE(["The Building Commissioner may issue the permit<br/>if all other requirements are met."])
-    RELY["Any owner may rely on the review for three years<br/>from the first date the permit could be issued.<br/>See the notes for exceptions under § 19-3G."]
 
     FILE --> LISTED
     LISTED -->|No| OUT
     LISTED -->|Yes| WORK
     WORK -->|No| SKIP
-    WORK -->|Yes| PRIOR
-    PRIOR -->|No| REFER
-    PRIOR -->|Yes| KEEP
+    WORK -->|Yes| REFER
     REFER --> HARM
     HARM -->|No| CLEAR
     HARM -->|Yes| HOLD
     HOLD --> EARLY
-    KEEP -->|Yes| EARLY
-    KEEP -->|No| ISSUE
     CLEAR -->|On receipt| ISSUE
     EARLY -->|Yes| ISSUE
     EARLY -->|No| HOUSING
@@ -41,7 +34,6 @@ flowchart TD
     HOUSING -->|No| LONG
     SHORT -->|When elapsed| ISSUE
     LONG -->|When elapsed| ISSUE
-    ISSUE --> RELY
 
     classDef start fill:#214666,stroke:#163754,color:#fff
     classDef question fill:#f3f8fd,stroke:#346789,color:#112f48,stroke-width:2px
@@ -49,8 +41,8 @@ flowchart TD
     classDef delay fill:#fff6e4,stroke:#ad6a18,color:#633705
     classDef result fill:#ebf9f4,stroke:#26745d,color:#124d3b
     class FILE start
-    class LISTED,WORK,PRIOR,KEEP,HARM,EARLY,HOUSING question
-    class REFER,CLEAR,RELY step
+    class LISTED,WORK,HARM,EARLY,HOUSING question
+    class REFER,CLEAR step
     class HOLD,SHORT,LONG delay
     class OUT,SKIP,ISSUE result
 ```

@@ -118,7 +118,8 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("19-8/D", by_key)
         self.assertIn("19-8/C", by_key)
 
-        by_key = self.amend_edited(motion[motion.index("\n\n9. "):], "\n")
+        inventory_start = motion.rindex("\n\n", 0, motion.index("Strike § 19-8 in its entirety"))
+        by_key = self.amend_edited(motion[inventory_start:], "\n")
         self.assertEqual(by_key["19-8/1"].new, by_key["19-8/1"].old)
         self.assertNotIn("19-8/A", by_key)
 
