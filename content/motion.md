@@ -19,3 +19,7 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 4. In § 19-3, strike Subsection A and insert the following.
 
 > **A.** Upon receipt of an application for a demolition permit for a significant building the Building Commissioner shall forward a copy thereof to the Commission. No demolition permit shall be issued at that time. For purposes of reviewing a particular application, whether a building is a significant building shall be determined as of the date the Building Commissioner receives that application.
+
+5. After § 19-3F, insert the following subsection.
+
+> **G. Continuing effect of review.** The outcome of review under this section runs with the building. The owner and any later owner may rely on that outcome without further Commission review for all or part of the demolition described in the application. A change of ownership does not restart the delay under Subsection F(3). The right to rely on the outcome of review ends three years after a demolition permit may first be issued under Subsection C or F, unless demolition has begun under a valid permit. Time during an appeal or court action concerning the permit or the outcome of review does not count toward the three years. This subsection applies to reviews completed before it takes effect.

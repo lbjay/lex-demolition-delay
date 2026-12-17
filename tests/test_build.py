@@ -98,7 +98,9 @@ class BuildTests(unittest.TestCase):
         )
         self.assertNotIn("19-2/STATE INVENTORY", by_key)
         changed = {b.key for b in blocks if b.key.startswith("19-3/") and b.new != b.old}
-        self.assertEqual(changed, {"19-3/A"})
+        self.assertEqual(changed, {"19-3/A", "19-3/G"})
+        self.assertIsNone(by_key["19-3/G"].old)
+        self.assertEqual(blocks[blocks.index(by_key["19-3/F(3)"]) + 1].key, "19-3/G")
         for block in blocks:
             if block.key == "19-8" or block.key.startswith("19-8/"):
                 self.assertEqual(block.reading(True), block.reading(False))
