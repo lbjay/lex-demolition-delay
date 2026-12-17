@@ -93,8 +93,10 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(
             by_key["19-2/SB/B"].new,
             "Is included in the Cultural Resources Inventory prepared by the Commission "
-            "and is identified on a completed form in the state inventory.",
+            "and is identified on a completed form in the Inventory of Historic and Archaeological "
+            "Assets of the Commonwealth maintained by the Massachusetts Historical Commission.",
         )
+        self.assertNotIn("19-2/STATE INVENTORY", by_key)
         changed = {b.key for b in blocks if b.key.startswith("19-3/") and b.new != b.old}
         self.assertEqual(changed, {"19-3/A"})
         for block in blocks:
@@ -152,7 +154,7 @@ class BuildTests(unittest.TestCase):
         cases = {
             "not in REVIEWED": ("strike Subsection A and", "strike Subsection B and"),
             "exactly once": ("strike “including those buildings", "strike “including those sites"),
-            "already defined": ("> **STATE INVENTORY** —", "> **DEMOLITION** —"),
+            "already defined": ("> **DEMOLITION PERMIT** —", "> **DEMOLITION** —"),
         }
         for message, (old, new) in cases.items():
             with self.subTest(message), self.assertRaisesRegex(ValueError, rf"Instruction \d+ .*{message}"):

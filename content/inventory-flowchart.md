@@ -5,11 +5,11 @@
 ```mermaid
 %%{init: {"layout":"dagre","theme":"base","themeVariables":{"fontFamily":"Noto Sans ExtraCondensed","fontSize":"18px","lineColor":"#344d60","edgeLabelBackground":"#ffffff","primaryTextColor":"#162e44"},"flowchart":{"curve":"linear","nodeSpacing":22,"rankSpacing":30,"padding":8,"wrappingWidth":520}}}%%
 flowchart TD
-    DATE(["Use the date the Building Commissioner<br/>receives the demolition permit application."])
+    DATE(["Assess each demolition permit application separately.<br/>Use the building’s status on the date the<br/>Building Commissioner receives that application."])
     DISTRICT["Is the building or portion in a Historic District<br/>or a Neighborhood Conservation District?"]
     REGISTER["Is it listed on the National Register of Historic Places,<br/>within an area listed on the Register or the subject<br/>of a pending application for listing on the Register?"]
     LOCAL["Is it on Lexington’s Cultural Resources Inventory?"]
-    FORM["Does a completed form in the<br/>state inventory identify it?"]
+    FORM["Does a completed form in the Massachusetts<br/>Historical Commission’s Inventory of Historic and<br/>Archaeological Assets of the Commonwealth<br/>identify the building or portion?"]
     OUT(["Does not qualify under § 19-3"])
     NATIONAL(["Qualifies under paragraph A<br/>of SIGNIFICANT BUILDING"])
     BOTH(["Qualifies under paragraph B<br/>of SIGNIFICANT BUILDING"])

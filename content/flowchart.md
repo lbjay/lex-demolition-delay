@@ -3,9 +3,9 @@
 ```mermaid
 %%{init: {"layout":"dagre","theme":"base","themeVariables":{"fontFamily":"Noto Sans ExtraCondensed","fontSize":"17px","lineColor":"#344d60","edgeLabelBackground":"#ffffff","primaryTextColor":"#162e44"},"flowchart":{"curve":"linear","nodeSpacing":14,"rankSpacing":26,"padding":5,"wrappingWidth":520}}}%%
 flowchart TD
-    FILE(["Building Commissioner receives the application<br/>for work outside a Historic District or<br/>Neighborhood Conservation District"])
+    FILE(["For each application for work outside a Historic District<br/>or Neighborhood Conservation District, use the date<br/>the Building Commissioner receives that application."])
     LISTED["On that date, is the building or portion listed on the<br/>National Register, within a listed area or the subject<br/>of a pending application for National Register listing?"]
-    LOCAL["On that date, is it on Lexington’s Cultural Resources<br/>Inventory and identified on a completed form<br/>in the state inventory?"]
+    LOCAL["On that date, is it on Lexington’s Cultural Resources<br/>Inventory and identified on a completed form in the<br/>Massachusetts Historical Commission’s Inventory of<br/>Historic and Archaeological Assets of the Commonwealth?"]
     WORK["Does the Building Commissioner classify<br/>the work as demolition under § 19-2?"]
     OUT(["No Commission review under § 19-3"])
     SKIP(["No referral under § 19-3A"])

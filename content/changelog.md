@@ -1,5 +1,7 @@
 # Revision history
 
+**December 17, 2026** — Incorporated the full name of the state inventory into the definition of SIGNIFICANT BUILDING, eliminating a separate definition. Clarified that a determination of significance under § 19-3A applies only to the particular demolition permit application under review.
+
 **December 17, 2026** — Restored the existing National Register criteria and withdrew the proposed amendments to § 19-8. Required a completed state inventory form for local listings to qualify for demolition review, preserving the existing process for adding buildings to the Inventory.
 
 **December 16, 2026** — Removed the proposed exclusion of Town-owned buildings from the Cultural Resources Inventory so that the same listing criteria apply regardless of ownership.
