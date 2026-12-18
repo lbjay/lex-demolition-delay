@@ -22,7 +22,7 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
 5. After § 19-3F, insert the following subsection.
 
-> **G. Continuing effect of review.** The outcome of review under this section runs with the building. The owner and any later owner may rely on that outcome without further Commission review for all or part of the demolition described in the application. A change of ownership does not restart the delay under Subsection F(3). The right to rely on the outcome of review ends two years after a demolition permit may first be issued under Subsection C or F, unless demolition has begun under a valid permit. Time during an appeal or court action concerning the permit or the outcome of review does not count toward the two years. This subsection applies to reviews completed before it takes effect.
+> **G. Change of ownership.** A transfer of title to a building shall not, by itself, require further Commission review under this section or restart the delay under Subsection F(3), unless it constitutes an arm’s-length transfer of ownership and control.
 
 6. Amend § 19-8 as follows.
 
