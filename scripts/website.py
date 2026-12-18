@@ -39,8 +39,8 @@ def template(root, name):
     return Template((root / "templates" / name).read_text().strip())
 
 
-def charts(root, out, revision):
-    sources = {slug: chart_source(root / "content" / f"{slug}.md") for slug in CHARTS}
+def charts(root, out, revision, *, slugs=CHARTS):
+    sources = {slug: chart_source(root / "content" / f"{slug}.md") for slug in slugs}
     sections = []
     with TemporaryDirectory() as temp:
         work = Path(temp)
@@ -50,8 +50,8 @@ def charts(root, out, revision):
         env = dict(os.environ, PUPPETEER_CACHE_DIR=str(root / "node_modules/.cache/puppeteer"))
         subprocess.run(["node", "scripts/charts.mjs", temp, *sources], cwd=root,
                        check=True, env=env, timeout=120)
-        for slug, (filename, caption, alt) in CHARTS.items():
-            title, subtitle, _ = sources[slug]
+        for slug, (title, subtitle, _) in sources.items():
+            filename, caption, alt = CHARTS[slug]
             with Image.open(work / f"{slug}.png") as source:
                 image = source.convert("RGB")
                 if min(image.size) < 800 or image.getextrema()[0][0] > 200:

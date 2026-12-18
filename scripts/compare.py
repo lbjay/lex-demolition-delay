@@ -45,7 +45,7 @@ def same(name, a, b, sources):
 
 def changed_sources(base, head):
     names = {p.relative_to(root).as_posix() for root in (base, head)
-             for folder in ("content", "references") for p in (root / folder).glob("*")}
+             for folder in ("content", "references") for p in (root / folder).glob("*") if p.is_file()}
     return sorted(n for n in names
                   if not ((base / n).exists() and (head / n).exists()
                           and (base / n).read_bytes() == (head / n).read_bytes()))

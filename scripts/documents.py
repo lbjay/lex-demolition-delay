@@ -48,25 +48,31 @@ def prose_story(title, parts, *, body_leading=15.5):
             *(Paragraph(markup(text), styles[kind]) for kind, text in parts)]
 
 
-def generate(root, out, revision, article_revision):
+def generate(root, out, revision, article_revision, *, only=None):
     content = root / "content"
-    title, parts = parse_prose(content / "warrant-article.md")
-    write_pair(out / "article", title, prose_story(title, parts),
-               f"Warrant article · working draft · {article_revision}")
-    summary = parse_prose(content / "summary.md", summary=True)
-    motion.write_pdf(out / "summary.pdf", summary[0], prose_story(*summary, body_leading=14.5),
-                     f"Summary of changes · working draft · {revision}")
+    summary = None
+    if only in (None, "article"):
+        title, parts = parse_prose(content / "warrant-article.md")
+        write_pair(out / "article", title, prose_story(title, parts),
+                   f"Warrant article · working draft · {article_revision}")
+    if only in (None, "summary"):
+        summary = parse_prose(content / "summary.md", summary=True)
+        motion.write_pdf(out / "summary.pdf", summary[0], prose_story(*summary, body_leading=14.5),
+                         f"Summary of changes · working draft · {revision}")
+    if only in ("article", "summary"):
+        return summary, None
 
     opening, steps = motion.parse(content / "motion.md")
     if opening != "Move that the Town amend Chapter 19 of the Code of Lexington as follows.":
         raise ValueError("Review the motion opening")
     chapter = load_baseline(root / "references")
     amend(chapter, steps)
-    paragraphs = motion.story(opening, steps, motion.styles(), KICKER,
-                              "Presented as one motion for a single vote, in the order of the "
-                              "Chapter 19 text it changes.")
-    write_pair(out / "motion", "Combined Motion", paragraphs,
-               f"Combined Motion · working draft · {revision}")
+    if only in (None, "motion"):
+        paragraphs = motion.story(opening, steps, motion.styles(), KICKER,
+                                  "Presented as one motion for a single vote, in the order of the "
+                                  "Chapter 19 text it changes.")
+        write_pair(out / "motion", "Combined Motion", paragraphs,
+                   f"Combined Motion · working draft · {revision}")
 
     s = layout.styles()
     for name, title, legend, render in (
@@ -78,6 +84,8 @@ def generate(root, out, revision, article_revision):
          "are those of the current Code; notes for the 2027 amendments are not shown.",
          layout.amended_paragraph),
     ):
+        if only is not None and name != only:
+            continue
         paragraphs = [Paragraph(KICKER, s["kicker"]), Paragraph(title, s["title"]),
                       Paragraph(legend, s["legend"])]
         paragraphs += layout.chapter_story(chapter, s, lambda b: render(b, s))

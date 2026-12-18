@@ -65,7 +65,12 @@ def files(out):
     css = (out / "style.css").read_text()
     public_text(css)
     check(not re.search(r"url\s*\(|@import|/\*", css, re.I), "Unexpected CSS reference")
-    for filename, _, _ in CHARTS.values():
+    images(out)
+
+
+def images(out, slugs=CHARTS):
+    for slug in slugs:
+        filename = CHARTS[slug][0]
         with Image.open(out / filename) as image:
             check(image.format == ("JPEG" if filename.endswith(".jpg") else "PNG"),
                   "Image format mismatch")
@@ -127,8 +132,8 @@ def projection(paragraph, amended):
     return "".join(parts)
 
 
-def documents(root, out, blocks):
-    for slug in PDFS:
+def documents(root, out, blocks, *, slugs=PDFS):
+    for slug in slugs:
         text = pdf_text(out / f"{slug}.pdf")
         if slug in CHARTS:
             title, subtitle, diagram = chart_source(root / f"content/{slug}.md")

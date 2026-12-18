@@ -2,7 +2,27 @@
 
 The working draft for Lexington’s 2027 Annual Town Meeting uses Markdown in `content/`. The proposed motion and its explanatory summary are separately authored. Both full versions of Chapter 19 are generated from the numbered motion and the verified reference text.
 
-## Build a preview
+## Regenerate one item locally
+
+After the one-time setup below, run these commands from the repository root. For requests such as “regenerate the redline” or “regenerate the flowchart,” run only the matching command and link the local files it prints.
+
+| Command | Files in `content/preview/` |
+| --- | --- |
+| `./regenerate redline` | `redline.pdf`, `redline.docx` |
+| `./regenerate flowchart` | `flowchart.pdf`, `flowchart.jpg` (proposed process) |
+| `./regenerate inventory-flowchart` | `inventory-flowchart.pdf`, `inventory-flowchart.png` |
+| `./regenerate amended-bylaw` | `amended-bylaw.pdf`, `amended-bylaw.docx` |
+| `./regenerate motion` | `motion.pdf`, `motion.docx` |
+| `./regenerate article` | `article.pdf`, `article.docx` |
+| `./regenerate summary` | `summary.pdf` |
+
+To keep multiple versions, append a tag to any item name. For example, “regenerate the redline as v3” runs `./regenerate redline-v3` and writes `redline-v3.pdf` and `redline-v3.docx`. Tags can contain letters, digits, periods, underscores and hyphens. The tag changes only the filenames. Reusing a tag replaces that version and leaves other versions and untagged files intact.
+
+The command uses the saved working files, including uncommitted edits. It uses the same renderers and document checks as the site build. Only chart previews start Chrome. Reopen or reload the same file after each successful run. If rendering or validation fails, the previous preview remains in place.
+
+Open the `preview/` folder in the `content/` Obsidian vault to review the files. Git ignores `content/preview/`. Each item reflects its own last successful run. Regenerating one item leaves the other previews and `dist/` untouched. Run the full checks below before committing or publishing.
+
+## One-time setup
 
 Use Python 3.12, Node.js 24.11.1 and Poppler utilities (`poppler-utils` on Fedora and Ubuntu). The pinned browser needs its normal Linux runtime libraries and sandbox. Run these commands from the repository root.
 
@@ -13,6 +33,13 @@ python -m pip install --only-binary=:all: -r requirements.txt
 npm ci --ignore-scripts --no-audit --no-fund
 export PUPPETEER_CACHE_DIR="$PWD/node_modules/.cache/puppeteer"
 node_modules/.bin/puppeteer browsers install chrome-headless-shell
+```
+
+## Build and check the full site
+
+```sh
+source .venv/bin/activate
+export PUPPETEER_CACHE_DIR="$PWD/node_modules/.cache/puppeteer"
 python -IB -m unittest discover -s tests -v
 python -IB tests/render_trial.py "$(mktemp -d)/trial"
 python -IB scripts/build.py
