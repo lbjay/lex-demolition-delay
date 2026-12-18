@@ -196,16 +196,19 @@ class Instruction:
         block.new, = extract(r"\*\*" + re.escape(term) + r"\*\* — (.+)", text, "definition")
 
     def amend_definition(self, section, term):
-        items = {b.label.rstrip("."): b for b in self.def_items(self.definition(section, term))}
+        definition = self.definition(section, term)
+        items = {b.label.rstrip("."): b for b in self.def_items(definition)}
 
         def paragraph(target):
+            if target == "the introductory text":
+                return [definition]
             letter, = extract(r"paragraph ([A-Z])", target, "paragraph reference")
             if letter not in items:
                 raise MotionError(f"{term} has no paragraph {letter}")
             return [items[letter]]
 
         for text in self.items():
-            self.edit(text, r"paragraph [A-Z]", paragraph)
+            self.edit(text, r"the introductory text|paragraph [A-Z]", paragraph)
 
     def substitutions(self, section):
         def provisions(target):

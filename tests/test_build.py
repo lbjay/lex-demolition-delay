@@ -88,6 +88,8 @@ class BuildTests(unittest.TestCase):
         chapter.amend(blocks, steps)
         self.assertEqual([b.reading(False) for b in blocks if b.old is not None], before)
         by_key = {b.key: b for b in blocks}
+        intro = by_key["19-2/SIGNIFICANT BUILDING"]
+        self.assertEqual(intro.new, intro.old)
         self.assertIsNone(by_key["19-2/SB/C"].new)
         self.assertEqual(by_key["19-2/SB/A"].new, by_key["19-2/SB/A"].old)
         self.assertEqual(
