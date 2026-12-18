@@ -10,6 +10,7 @@ Instructions are identified by their headings because their numbers change. Char
 | § 19-2 SIGNIFICANT BUILDING B–C | Amend the definition of SIGNIFICANT BUILDING | “significant building” | 2 | `LISTED`, `LOCAL` | `REGISTER`, `NATIONAL`, `LOCAL`, `FORM`, `BOTH`, `OUT` |
 | § 19-3A referral and significance date | Strike Subsection A | “the basis … of Historical Commission determinations” | 1 and 2 | `FILE`, `LISTED`, `LOCAL`, `WORK`, `SKIP`, `REFER` | `DATE`, `DISTRICT`, `OUT` |
 | § 19-3G continuing effect of review | After § 19-3F, insert the following subsection | “the … continuing effect of Historical Commission determinations” | 3 | Pending | |
+| § 19-8 heading and significance finding for new Inventory listings | Amend § 19-8 as follows | “the process of inclusion of buildings on the Cultural Resources Inventory” | 2 | | |
 
 ## Other dependencies
 

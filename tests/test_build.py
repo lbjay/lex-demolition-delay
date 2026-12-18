@@ -103,9 +103,18 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(changed, {"19-3/A", "19-3/G"})
         self.assertIsNone(by_key["19-3/G"].old)
         self.assertEqual(blocks[blocks.index(by_key["19-3/F(3)"]) + 1].key, "19-3/G")
-        for block in blocks:
-            if block.key == "19-8" or block.key.startswith("19-8/"):
-                self.assertEqual(block.reading(True), block.reading(False))
+        self.assertEqual(
+            by_key["19-8"].new,
+            "Notice and criteria for inclusion in the Cultural Resources Inventory.",
+        )
+        notice = by_key["19-8/1"]
+        self.assertEqual(
+            notice.new,
+            notice.old + " The Commission may add a building or portion thereof to the Cultural "
+            "Resources Inventory only if it finds the building or portion to be historically "
+            "or architecturally significant in terms of period, style, method of building construction, "
+            "or association with a famous architect or builder.",
+        )
         self.assertFalse(any(key.startswith("19-9") for key in by_key))
 
     def amend_edited(self, old, new, count=1):

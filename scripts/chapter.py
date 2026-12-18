@@ -51,6 +51,8 @@ REVIEWED = {
     "At the end of § 19-3D, insert the following.",
     "Strike § 19-3F(3) and insert the following.",
     "After § 19-3F, insert the following subsection.",
+    "Amend § 19-8 as follows.",
+    "At the end of § 19-8, insert the following.",
     "Strike § 19-8 in its entirety and insert the following.",
     "After § 19-8, insert the following section.",
 }
@@ -174,7 +176,8 @@ class Instruction:
             (rf"Strike ({REF}) and insert the following\.",
              lambda ref, *_: self.replace(ref_key(ref))),
             (rf"At the end of ({REF}), insert the following\.",
-             lambda ref, *_: self.append(ref_key(ref))),
+             lambda ref, *_: self.append(ref_key(ref), " ".join(self.quotes()))),
+            (r"Amend § (\d+-\d+) as follows\.", self.amend_section),
             (rf"Strike § (\d+-\d+) in its entirety and insert the following\.", self.replace_section),
             (rf"After ({REF}), insert the following subsection\.",
              lambda ref, *_: self.insert_subsection(ref_key(ref))),
@@ -251,11 +254,24 @@ class Instruction:
         for i, paragraph in enumerate(rest, 2):
             after = self.insert(after, f"{key}/new/{i}", block.kind, "", paragraph)
 
-    def append(self, key):
+    def amend_section(self, section):
+        for text in self.items():
+            if match := re.fullmatch(r"Strike the heading and insert “([^”]+)”", text):
+                self.unchanged(section).new = match[1]
+            elif match := re.fullmatch(r"At the end of the section, insert “([^”]+)”", text):
+                self.append(section, match[1])
+            else:
+                raise MotionError(f"Unsupported sub-step: {text[:80]!r}")
+
+    def append(self, key, text):
         block = self.block(key)
+        if block.kind == "section":
+            block = self.last_within(key)
+            if block.kind != "text":
+                raise MotionError(f"Expected a final unnumbered paragraph in § {key}")
         if block.new is None:
             raise MotionError(f"{key} was struck by an earlier instruction")
-        block.new += " " + " ".join(self.quotes())
+        block.new += " " + text
 
     def subsections(self, paragraphs):
         letters = []
