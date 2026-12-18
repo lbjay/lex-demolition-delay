@@ -29,20 +29,20 @@ def parse_prose(path, summary=False):
         else:
             parts.append(("body", " ".join(block.splitlines())))
     if summary:
-        if [k for k, _ in parts] != ["body"] + ["heading", "body"] * 2:
-            raise ValueError("Expected an introduction and two summary sections")
+        if [k for k, _ in parts] != ["body"] + ["heading", "body"] * 3:
+            raise ValueError("Expected an introduction and three summary sections")
         for i, (_, heading) in enumerate(parts[1::2], 1):
             if not heading.startswith(f"{i}. "):
                 raise ValueError("Unexpected summary numbering")
     return title[2:], parts
 
 
-def prose_story(title, parts):
+def prose_story(title, parts, *, body_leading=15.5):
     styles = motion.styles()
     styles["heading"] = ParagraphStyle("heading", fontName="Helvetica-Bold", fontSize=12,
                                        leading=15, spaceBefore=8, spaceAfter=6, keepWithNext=True)
     styles["body"] = ParagraphStyle("body", fontName="Times-Roman", fontSize=11.5,
-                                    leading=15.5, spaceAfter=10, alignment=TA_JUSTIFY)
+                                    leading=body_leading, spaceAfter=10, alignment=TA_JUSTIFY)
     styles["title"].spaceAfter = 14
     return [Paragraph(KICKER, styles["kicker"]), Paragraph(html.escape(title), styles["title"]),
             *(Paragraph(markup(text), styles[kind]) for kind, text in parts)]
@@ -54,7 +54,7 @@ def generate(root, out, revision, article_revision):
     write_pair(out / "article", title, prose_story(title, parts),
                f"Warrant article · working draft · {article_revision}")
     summary = parse_prose(content / "summary.md", summary=True)
-    motion.write_pdf(out / "summary.pdf", summary[0], prose_story(*summary),
+    motion.write_pdf(out / "summary.pdf", summary[0], prose_story(*summary, body_leading=14.5),
                      f"Summary of changes · working draft · {revision}")
 
     opening, steps = motion.parse(content / "motion.md")

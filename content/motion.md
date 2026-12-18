@@ -6,7 +6,7 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
 2. In § 19-2, amend the definition of SIGNIFICANT BUILDING as follows.
 
-   a. In paragraph B, strike “including those buildings listed for which complete surveys may be pending; or” and insert “and is identified on a completed form in the Inventory of Historic and Archaeological Assets of the Commonwealth maintained by the Massachusetts Historical Commission.”
+   a. In paragraph B, strike “including those buildings listed for which complete surveys may be pending; or” and insert “and is the subject of a Massachusetts Cultural Resource Information System Form that indicates historic or architectural significance.”
 
    b. Strike paragraph C in its entirety.
 
@@ -22,4 +22,4 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
 5. After § 19-3F, insert the following subsection.
 
-> **G. Continuing effect of review.** The outcome of review under this section runs with the building. The owner and any later owner may rely on that outcome without further Commission review for all or part of the demolition described in the application. A change of ownership does not restart the delay under Subsection F(3). The right to rely on the outcome of review ends three years after a demolition permit may first be issued under Subsection C or F, unless demolition has begun under a valid permit. Time during an appeal or court action concerning the permit or the outcome of review does not count toward the three years. This subsection applies to reviews completed before it takes effect.
+> **G. Continuing effect of review.** The outcome of review under this section runs with the building. The owner and any later owner may rely on that outcome without further Commission review for all or part of the demolition described in the application. A change of ownership does not restart the delay under Subsection F(3). The right to rely on the outcome of review ends two years after a demolition permit may first be issued under Subsection C or F, unless demolition has begun under a valid permit. Time during an appeal or court action concerning the permit or the outcome of review does not count toward the two years. This subsection applies to reviews completed before it takes effect.
