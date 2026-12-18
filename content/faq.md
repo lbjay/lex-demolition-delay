@@ -1,0 +1,5 @@
+### Why Remove 19-2 Significant Building definition part C?
+Section 19-2.C allows the Historical Commission to bypass the normal procedure for adding a building to the Cultural Resources Inventory. It provides a mechanism for establishing jurisdiction without following the Inventory inclusion process established by § 19-8. It's also redundant, as the HC can reach the same outcome by simply adding the building to the inventory through the established process which requires owner notification. There don't appear to be any documented instances of 19-2.C being exercised, and it's not represented on the flowchart the HC created in 2025. 
+
+### Aren't we ceding control to the state by requiring a MACRIS entry?
+The additional requirement of a state inventory record is simply a checkbox that ensures the Historical Commission has 
