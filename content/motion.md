@@ -10,10 +10,8 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
    b. Strike paragraph C in its entirety.
 
-3. In § 19-2, insert the following definitions in alphabetical order.
+3. In § 19-2, insert the following definition.
 
-> **DEMOLITION PERMIT** — A permit issued by the Building Commissioner under the State Building Code that authorizes work constituting demolition under this bylaw, regardless of the name of the permit.
->
 > **SUBSTANTIAL PARTIAL DEMOLITION** — Work that removes more than 50% of a building's exterior wall framing or more than 50% of its roof framing. Percentages are measured against the whole building. Framing means load-bearing members and does not include sheathing, cladding, trim, roof covering, windows or doors. Removal is counted across all stages of a project and under building permits issued for the same building within the preceding three years. Framing to be rebuilt counts as removed. Framing certified as structurally deficient by a registered design professional does not count if replaced in the same location and form.
 
 4. In § 19-3, strike Subsection A and insert the following.
