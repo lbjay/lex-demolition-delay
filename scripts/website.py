@@ -40,7 +40,7 @@ def template(root, name):
 
 
 def charts(root, out, revision, *, slugs=CHARTS):
-    sources = {slug: chart_source(root / "content" / f"{slug}.md") for slug in slugs}
+    sources = {slug: chart_source(root / "citizen-petition" / f"{slug}.md") for slug in slugs}
     sections = []
     with TemporaryDirectory() as temp:
         work = Path(temp)

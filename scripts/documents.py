@@ -49,7 +49,7 @@ def prose_story(title, parts, *, body_leading=15.5):
 
 
 def generate(root, out, revision, article_revision, *, only=None):
-    content = root / "content"
+    content = root / "citizen-petition"
     summary = None
     if only in (None, "article"):
         title, parts = parse_prose(content / "warrant-article.md")

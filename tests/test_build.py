@@ -82,7 +82,7 @@ class BuildTests(unittest.TestCase):
             chapter.load_baseline(self.path)
 
     def test_motion_instructions(self):
-        _, steps = combined_motion.parse(ROOT / "content/motion.md")
+        _, steps = combined_motion.parse(ROOT / "citizen-petition/motion.md")
         blocks = chapter.load_baseline(ROOT / "references")
         before = [b.reading(False) for b in blocks]
         chapter.amend(blocks, steps)
@@ -119,7 +119,7 @@ class BuildTests(unittest.TestCase):
 
     def amend_edited(self, old, new, count=1):
         """Amend the baseline using the current motion with one Markdown edit."""
-        motion = (ROOT / "content/motion.md").read_text()
+        motion = (ROOT / "citizen-petition/motion.md").read_text()
         self.assertEqual(motion.count(old), count, old)
         return self.apply_motion(motion.replace(old, new))
 
@@ -134,7 +134,7 @@ class BuildTests(unittest.TestCase):
         return {b.key: b for b in blocks}
 
     def test_structural_edits(self):
-        motion = (ROOT / "content/motion.md").read_text()
+        motion = (ROOT / "citizen-petition/motion.md").read_text()
         first = motion[motion.index("   a. In paragraph B"):motion.index("   b. Strike paragraph C")]
         by_key = self.amend_edited(first + "   b.", "   a.")
         self.assertEqual(by_key["19-2/SB/B"].new, by_key["19-2/SB/B"].old)
@@ -177,16 +177,16 @@ class BuildTests(unittest.TestCase):
         roots = []
         for name, article, draft in (("base", "a", "2026-12-14"), ("head", "b", "2026-12-14")):
             root = self.path / name
-            (root / "content").mkdir(parents=True)
+            (root / "citizen-petition").mkdir(parents=True)
             (root / "references").mkdir()
-            (root / "content/warrant-article.md").write_text(article)
-            (root / "content/motion.md").write_text(name)
-            (root / "content/revisions.json").write_text(
+            (root / "citizen-petition/warrant-article.md").write_text(article)
+            (root / "citizen-petition/motion.md").write_text(name)
+            (root / "citizen-petition/revisions.json").write_text(
                 f'{{"draft": "{draft}", "article": "2026-12-15"}}')
             roots.append(root)
         sources = compare.changed_sources(*roots)
-        self.assertEqual(sources, ["content/motion.md", "content/warrant-article.md"])
+        self.assertEqual(sources, ["citizen-petition/motion.md", "citizen-petition/warrant-article.md"])
         warnings = compare.date_warnings(*roots, sources)
         self.assertEqual(len(warnings), 2)
-        (roots[1] / "content/revisions.json").write_text('{"draft": "2026-12-16", "article": "2026-12-16"}')
+        (roots[1] / "citizen-petition/revisions.json").write_text('{"draft": "2026-12-16", "article": "2026-12-16"}')
         self.assertEqual(compare.date_warnings(*roots, compare.changed_sources(*roots)), [])

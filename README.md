@@ -1,12 +1,12 @@
 # Lexington demolition delay petition
 
-The working draft for Lexington’s 2027 Annual Town Meeting uses Markdown in `content/`. The proposed motion and its explanatory summary are separately authored. Both full versions of Chapter 19 are generated from the numbered motion and the verified reference text.
+The working draft for Lexington’s 2027 Annual Town Meeting uses Markdown in `citizen-petition/`. The proposed motion and its explanatory summary are separately authored. Both full versions of Chapter 19 are generated from the numbered motion and the verified reference text.
 
 ## Regenerate one item locally
 
 After the one-time setup below, run these commands from the repository root. For requests such as “regenerate the redline” or “regenerate the flowchart,” run only the matching command and link the local files it prints.
 
-| Command | Files in `content/preview/` |
+| Command | Files in `citizen-petition/preview/` |
 | --- | --- |
 | `./regenerate redline` | `redline.pdf`, `redline.docx` |
 | `./regenerate flowchart` | `flowchart.pdf`, `flowchart.jpg` (proposed process) |
@@ -20,7 +20,7 @@ To keep multiple versions, append a tag to any item name. For example, “regene
 
 The command uses the saved working files, including uncommitted edits. It uses the same renderers and document checks as the site build. Only chart previews start Chrome. Reopen or reload the same file after each successful run. If rendering or validation fails, the previous preview remains in place.
 
-Open the `preview/` folder in the `content/` Obsidian vault to review the files. Git ignores `content/preview/`. Each item reflects its own last successful run. Regenerating one item leaves the other previews and `dist/` untouched. Run the full checks below before committing or publishing.
+Open the `preview/` folder in the `citizen-petition/` Obsidian vault to review the files. Git ignores both `citizen-petition/preview/` and the private workspace at `citizen-petition/supporting-docs/`. Each item reflects its own last successful run. Regenerating one item leaves the other previews and `dist/` untouched. Run the full checks below before committing or publishing.
 
 ## One-time setup
 
@@ -54,8 +54,8 @@ The build validates a temporary tree before updating `dist/`. For an independent
 
 - Edit only the approved source. Keep the motion link-free. Verify that the redline shows deletions in red strikethrough and additions in black on pale yellow, and that both readings reconstruct correctly.
 - The build applies each numbered instruction to the verified Chapter 19 text. Replacement prose, quoted strike and insert text, sub-steps and subsection letters come from the motion, so they can be edited, added or removed freely. Reletter sub-steps (a., b., …) and subsections (**A.**, **B.**, …) to stay consecutive. Each instruction heading must be listed in `REVIEWED` in `scripts/chapter.py`. Adding a heading or pointing one at a different provision needs a check of how it applies, plus an entry there. A failed build names the instruction and the text it could not apply.
-- After editing anything in `content/`, check each affected provision in [`docs/cross-references.md`](docs/cross-references.md) and update the table when the motion's provisions change.
-- Keep the article title and paragraphs in `warrant-article.md`. The summary title, introduction and two numbered sections supply the homepage and summary PDF. Update the appropriate date in `content/revisions.json` for a new revision. Keep unresolved choices visible.
+- After editing a public source in `citizen-petition/`, check each affected provision in [`docs/cross-references.md`](docs/cross-references.md) and update the table when the motion's provisions change.
+- Keep the article title and paragraphs in `warrant-article.md`. The summary title, introduction and two numbered sections supply the homepage and summary PDF. Update the appropriate date in `citizen-petition/revisions.json` for a new revision. Keep unresolved choices visible.
 - Each chart file contains a title, an optional subtitle and one Mermaid block. A pinned browser renders the diagram once for the web image and searchable one-page PDF. Check both at normal size for clipped labels and misplaced arrows.
 - Review the two chart images, seven PDFs and four Word files alongside the page. Keep existing paths stable.
 
@@ -73,4 +73,4 @@ The comparison starts at the history note, omits page headers, footers and edito
 
 ## Review and publication
 
-All commits, branch previews and workflow logs must be suitable for public access. Review the full outgoing history before pushing. Pull requests build a downloadable site artifact. Their job summary lists the changed sources and generated files and shows text changes in each changed PDF compared with the base branch. It warns when content changes without a new date in `content/revisions.json`. To build a branch without a pull request, run the workflow manually from the Actions tab. Only a successful push to `main` can deploy its own validated site to GitHub Pages. Configure Pages to use GitHub Actions and restrict the `github-pages` environment to `main` before cutover. Obtain authorization before pushing or merging. After deployment verify the revision and downloads signed out against the file hashes in the build summary.
+All commits, branch previews and workflow logs must be suitable for public access. Review the full outgoing history before pushing. Pull requests build a downloadable site artifact. Their job summary lists the changed sources and generated files and shows text changes in each changed PDF compared with the base branch. It warns when content changes without a new date in `citizen-petition/revisions.json`. To build a branch without a pull request, run the workflow manually from the Actions tab. Only a successful push to `main` can deploy its own validated site to GitHub Pages. Configure Pages to use GitHub Actions and restrict the `github-pages` environment to `main` before cutover. Obtain authorization before pushing or merging. After deployment verify the revision and downloads signed out against the file hashes in the build summary.

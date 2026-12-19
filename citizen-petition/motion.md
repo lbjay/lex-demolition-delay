@@ -2,7 +2,8 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
 1. In § 19-2, strike the definition of DEMOLITION and insert the following.
 
-> **DEMOLITION** — Any act of pulling down, destroying, removing or razing an entire building, relocating a building off its lot, undertaking substantial partial demolition, or commencing any such work with the intent of completing the same. "Demolition" as used herein shall be deemed to include demolition by neglect.
+> **DEMOLITION** — Any act of pulling down, destroying, removing or razing more than 50% of a building's exterior walls, roof framing or roof structures that are visible from a public way
+> an entire building, relocating a building off its lot, undertaking substantial partial demolition, or commencing any such work with the intent of completing the same. "Demolition" as used herein shall be deemed to include demolition by neglect.
 
 2. In § 19-2, amend the definition of SIGNIFICANT BUILDING as follows.
 

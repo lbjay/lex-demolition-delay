@@ -136,7 +136,7 @@ def documents(root, out, blocks, *, slugs=PDFS):
     for slug in slugs:
         text = pdf_text(out / f"{slug}.pdf")
         if slug in CHARTS:
-            title, subtitle, diagram = chart_source(root / f"content/{slug}.md")
+            title, subtitle, diagram = chart_source(root / f"citizen-petition/{slug}.md")
             check(text.count("\f") == 1 and compact(title) in compact(text), "Invalid chart PDF")
             # Read in drawing order so adjacent columns do not interrupt a label.
             raw = compact(subprocess.check_output(
@@ -162,6 +162,6 @@ def documents(root, out, blocks, *, slugs=PDFS):
                       "Amended document differs from motion application")
         if slug in {"article", "motion", "summary"}:
             name = "warrant-article" if slug == "article" else slug
-            source = (root / f"content/{name}.md").read_text()
+            source = (root / f"citizen-petition/{name}.md").read_text()
             plain = re.sub(r"(?m)^(?:##? |>\s?)", "", source)
             check(compact(body).endswith(compact(plain)), f"Text differs from {name} Markdown")

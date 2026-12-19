@@ -1,5 +1,6 @@
 /dist/
-/content/preview/
+/citizen-petition/preview/
+/citizen-petition/supporting-docs/
 /node_modules/
 /.venv/
 __pycache__/

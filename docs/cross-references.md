@@ -1,6 +1,6 @@
 # Cross-references between the motion and supporting materials
 
-Each row links a Chapter 19 provision that the motion changes to the places that describe it. After editing any file in `content/`, check every row for the affected provisions. Update this table in the same change when the motion adds, removes or retargets a provision.
+Each row links a Chapter 19 provision that the motion changes to the places that describe it. After editing a public source in `citizen-petition/`, check every row for the affected provisions. Update this table in the same change when the motion adds, removes or retargets a provision.
 
 Instructions are identified by their headings because their numbers change. Chart entries are Mermaid node IDs. The homepage is built from `summary.md`.
 

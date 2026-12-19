@@ -1,7 +1,7 @@
 """Summarize how a change alters the sources and generated site compared with a base build.
 
 Writes a Markdown report for the job summary and prints a GitHub warning when a content
-change has no matching revision date in content/revisions.json.
+change has no matching revision date in citizen-petition/revisions.json.
 """
 import argparse
 import difflib
@@ -29,8 +29,8 @@ def word_body(path):
 
 
 # Chart rendering is not byte-for-byte repeatable, so images follow their sources.
-IMAGES = {"flowchart.jpg": "content/flowchart.md",
-          "inventory-flowchart.png": "content/inventory-flowchart.md"}
+IMAGES = {"flowchart.jpg": "citizen-petition/flowchart.md",
+          "inventory-flowchart.png": "citizen-petition/inventory-flowchart.md"}
 
 
 def same(name, a, b, sources):
@@ -43,23 +43,32 @@ def same(name, a, b, sources):
     return a.read_bytes() == b.read_bytes()
 
 
+def petition_dir(root):
+    # A pull request can still have a base revision from before the rename.
+    folder = root / "citizen-petition"
+    return folder if folder.is_dir() else root / "content"
+
+
+def source_files(root):
+    return {f"{name}/{p.name}": p.read_bytes()
+            for name, folder in (("citizen-petition", petition_dir(root)), ("references", root / "references"))
+            for p in folder.glob("*") if p.is_file()}
+
+
 def changed_sources(base, head):
-    names = {p.relative_to(root).as_posix() for root in (base, head)
-             for folder in ("content", "references") for p in (root / folder).glob("*") if p.is_file()}
-    return sorted(n for n in names
-                  if not ((base / n).exists() and (head / n).exists()
-                          and (base / n).read_bytes() == (head / n).read_bytes()))
+    before, after = source_files(base), source_files(head)
+    return sorted(n for n in before.keys() | after.keys() if before.get(n) != after.get(n))
 
 
 def date_warnings(base, head, sources):
-    dates = [json.loads((root / "content/revisions.json").read_text()) for root in (base, head)]
+    dates = [json.loads((petition_dir(root) / "revisions.json").read_text()) for root in (base, head)]
     warnings = []
-    if "content/warrant-article.md" in sources and dates[0]["article"] == dates[1]["article"]:
-        warnings.append("The warrant article changed but its date in content/revisions.json did not.")
-    others = [n for n in sources if n.startswith("content/")
-              and n not in ("content/warrant-article.md", "content/revisions.json")]
+    if "citizen-petition/warrant-article.md" in sources and dates[0]["article"] == dates[1]["article"]:
+        warnings.append("The warrant article changed but its date in citizen-petition/revisions.json did not.")
+    others = [n for n in sources if n.startswith("citizen-petition/")
+              and n not in ("citizen-petition/warrant-article.md", "citizen-petition/revisions.json")]
     if others and dates[0]["draft"] == dates[1]["draft"]:
-        warnings.append(f"{', '.join(others)} changed but the draft date in content/revisions.json did not.")
+        warnings.append(f"{', '.join(others)} changed but the draft date in citizen-petition/revisions.json did not.")
     return warnings
 
 

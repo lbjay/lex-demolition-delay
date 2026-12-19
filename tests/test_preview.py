@@ -18,17 +18,33 @@ class PreviewTests(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
-        self.content = self.root / "content"
+        self.content = self.root / "citizen-petition"
         self.content.mkdir()
         (self.content / "revisions.json").write_text('{"draft":"2026-01-01","article":"2026-01-02"}')
         self.output = self.content / "preview"
 
-    def test_previews_are_not_source_changes(self):
+    def test_local_folders_are_not_source_changes(self):
         base = self.root / "base"
-        (base / "content").mkdir(parents=True)
+        (base / "citizen-petition").mkdir(parents=True)
         self.output.mkdir()
         (self.output / "redline.pdf").write_bytes(b"preview")
-        self.assertEqual(compare.changed_sources(base, self.root), ["content/revisions.json"])
+        private = self.content / "supporting-docs"
+        private.mkdir()
+        (private / "motion.md").write_text("private notes")
+        self.assertEqual(compare.changed_sources(base, self.root), ["citizen-petition/revisions.json"])
+
+    def test_compare_before_directory_rename(self):
+        base = self.root / "base"
+        old = base / "content"
+        old.mkdir(parents=True)
+        (old / "revisions.json").write_bytes((self.content / "revisions.json").read_bytes())
+        for folder in (old, self.content):
+            (folder / "motion.md").write_text("original")
+        self.assertEqual(compare.changed_sources(base, self.root), [])
+        (self.content / "motion.md").write_text("revised")
+        sources = compare.changed_sources(base, self.root)
+        self.assertEqual(sources, ["citizen-petition/motion.md"])
+        self.assertEqual(len(compare.date_warnings(base, self.root, sources)), 1)
 
     def test_tagged_item_names(self):
         for slug in build.validate.PDFS:

@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def revisions_for(root):
     return {k: date.fromisoformat(v) for k, v in
-            json.loads((root / "content/revisions.json").read_text()).items()}
+            json.loads((root / "citizen-petition/revisions.json").read_text()).items()}
 
 
 def preview_slug(name):
@@ -31,7 +31,7 @@ def preview_slug(name):
 
 def preview(root, name):
     slug = preview_slug(name)
-    output = root / "content" / "preview"
+    output = root / "citizen-petition" / "preview"
     if output.is_symlink():
         raise ValueError("Expected a local preview directory")
     revisions = revisions_for(root)
@@ -87,7 +87,7 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--output", type=Path, default=ROOT / "dist")
     mode.add_argument("--only", metavar="ITEM[-TAG]",
-                      help="write one item to content/preview/ (e.g. redline-v3). "
+                      help="write one item to citizen-petition/preview/ (e.g. redline-v3). "
                            "Items: " + ", ".join(sorted(validate.PDFS)))
     args = parser.parse_args()
     if args.only is not None:
