@@ -167,7 +167,10 @@ class BuildTests(unittest.TestCase):
         cases = {
             "not in REVIEWED": ("strike Subsection A and", "strike Subsection B and"),
             "exactly once": ("strike “including those buildings", "strike “including those sites"),
-            "already defined": ("> **DEMOLITION PERMIT** —", "> **DEMOLITION** —"),
+            "already defined": (
+                "After § 19-3F, insert the following subsection.\n\n> **G. Change of ownership.**",
+                "In § 19-2, insert the following definitions in alphabetical order.\n\n> **DEMOLITION** —",
+            ),
         }
         for message, (old, new) in cases.items():
             with self.subTest(message), self.assertRaisesRegex(ValueError, rf"Instruction \d+ .*{message}"):
