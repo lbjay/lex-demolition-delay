@@ -45,6 +45,7 @@ def load_baseline(folder: Path):
 REVIEWED = {
     "In § 19-2, strike the definition of DEMOLITION and insert the following.",
     "In § 19-2, amend the definition of SIGNIFICANT BUILDING as follows.",
+    "In § 19-2, insert the following definition in alphabetical order.",
     "In § 19-2, insert the following definitions in alphabetical order.",
     "In § 19-3, strike Subsection A and insert the following.",
     "In § 19-3, make the following substitutions.",
