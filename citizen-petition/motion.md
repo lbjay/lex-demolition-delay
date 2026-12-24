@@ -2,8 +2,7 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
 1. In § 19-2, strike the definition of DEMOLITION and insert the following.
 
-> **DEMOLITION** — Any act of pulling down, destroying, removing or razing more than 50% of a building's exterior walls, roof framing or roof structures that are visible from a public way
-> an entire building, relocating a building off its lot, undertaking substantial partial demolition, or commencing any such work with the intent of completing the same. "Demolition" as used herein shall be deemed to include demolition by neglect.
+> **DEMOLITION** — Any act of pulling down, destroying, removing or razing a building, substantial destruction of a building, or commencing any such work with the intent of completing the same. "Demolition" as used herein shall be deemed to include demolition by neglect. Substantial destruction is work that removes more than 50% of the area of a building's exterior walls, or more than 50% of the area of its roof, whether or not to be rebuilt. Removing or replacing siding, roofing, windows or doors does not count toward the limits if the structure of the wall or roof remains. Work within any three-year period is counted together.
 
 2. In § 19-2, amend the definition of SIGNIFICANT BUILDING as follows.
 
@@ -11,19 +10,15 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
    b. Strike paragraph C in its entirety.
 
-3. In § 19-2, insert the following definition.
-
-> **SUBSTANTIAL PARTIAL DEMOLITION** — Work that removes more than 50% of a building's exterior wall framing or more than 50% of its roof framing. Percentages are measured against the whole building. Framing means load-bearing members and does not include sheathing, cladding, trim, roof covering, windows or doors. Removal is counted across all stages of a project and under building permits issued for the same building within the preceding three years. Framing to be rebuilt counts as removed. Framing certified as structurally deficient by a registered design professional does not count if replaced in the same location and form.
-
-4. In § 19-3, strike Subsection A and insert the following.
+3. In § 19-3, strike Subsection A and insert the following.
 
 > **A.** Upon receipt of an application for a demolition permit for a significant building the Building Commissioner shall forward a copy thereof to the Commission. No demolition permit shall be issued at that time. For purposes of reviewing a particular application, whether a building is a significant building shall be determined as of the date the Building Commissioner receives that application.
 
-5. After § 19-3F, insert the following subsection.
+4. After § 19-3F, insert the following subsection.
 
 > **G. Change of ownership.** A transfer of title to a building shall not, by itself, require further Commission review under this section or restart the delay under Subsection F(3), unless it constitutes an arm’s-length transfer of ownership and control.
 
-6. Amend § 19-8 as follows.
+5. Amend § 19-8 as follows.
 
    a. Strike the heading and insert “Notice and criteria for inclusion in the Cultural Resources Inventory.”
 

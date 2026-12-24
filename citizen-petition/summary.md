@@ -4,7 +4,7 @@ Lexington’s Demolition Delay Bylaw (Chapter 19 of the Town Code) requires the 
 
 ## 1. A measurable definition of demolition
 
-The amendment replaces the current definition of demolition with one that is more intuitive and quantifiable. Work counts as demolition if it takes down an entire building, moves it to another lot, or removes more than half of the building’s exterior wall framing or more than half of its roof framing. The Building Commissioner determines whether the proposed work on a significant building constitutes demolition. If it does, the Commissioner refers the application to the Historical Commission. Demolition by neglect remains covered.
+The amendment replaces the current definition of demolition with one that is more intuitive and quantifiable. Work counts as demolition if it takes down an entire building, more than half of its exterior walls or more than half of its roof. Replacing siding, roofing, windows or doors does not count if the structure beneath remains, and an addition counts only if building it exceeds one of those limits. The Building Commissioner determines whether the proposed work on a significant building constitutes demolition. If it does, the Commissioner refers the application to the Historical Commission. Demolition by neglect remains covered.
 
 ## 2. Which buildings qualify for review
 
