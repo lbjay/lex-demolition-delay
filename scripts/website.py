@@ -12,7 +12,8 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
-from combined_motion import markup
+from combined_motion import markup, parse
+from documents import parse_prose
 
 CHARTS = {
     "flowchart": ("flowchart.jpg", "One-page process flow chart",
@@ -41,7 +42,6 @@ def template(root, name):
 
 def charts(root, out, revision, *, slugs=CHARTS):
     sources = {slug: chart_source(root / "citizen-petition" / f"{slug}.md") for slug in slugs}
-    sections = []
     with TemporaryDirectory() as temp:
         work = Path(temp)
         for slug, (title, subtitle, diagram) in sources.items():
@@ -50,21 +50,58 @@ def charts(root, out, revision, *, slugs=CHARTS):
         env = dict(os.environ, PUPPETEER_CACHE_DIR=str(root / "node_modules/.cache/puppeteer"))
         subprocess.run(["node", "scripts/charts.mjs", temp, *sources], cwd=root,
                        check=True, env=env, timeout=120)
-        for slug, (title, subtitle, _) in sources.items():
-            filename, caption, alt = CHARTS[slug]
+        for slug in sources:
+            filename = CHARTS[slug][0]
             with Image.open(work / f"{slug}.png") as source:
                 image = source.convert("RGB")
                 if min(image.size) < 800 or image.getextrema()[0][0] > 200:
                     raise ValueError(f"Empty or undersized chart: {slug}")
                 image.save(out / filename, quality=95, optimize=True)
             shutil.copyfile(work / f"{slug}.pdf", out / "documents" / f"{slug}.pdf")
+
+
+def chart_sections(root, out):
+    sections = []
+    for slug, (filename, caption, alt) in CHARTS.items():
+        title, _, _ = chart_source(root / "citizen-petition" / f"{slug}.md")
+        with Image.open(out / filename) as image:
             sections.append(template(root, "chart.html").substitute(
                 title=html.escape(title), slug=slug, image=filename, width=image.width,
                 height=image.height, alt=alt, caption=caption))
-    return "\n    ".join(sections)
+    return "\n      ".join(sections)
+
+
+def motion_text(path):
+    opening, steps = parse(path)
+    paragraphs = [f"<p>{markup(opening)}</p>"]
+    for number, step in enumerate(steps, 1):
+        paragraphs.append(f'<p class="step">{number}. {markup(step.text)}</p>')
+        letter = ord("a")
+        for kind, text in step.body:
+            if kind == "alpha":
+                paragraphs.append(f'<p class="substep">{chr(letter)}. {markup(text)}</p>')
+                letter += 1
+            else:
+                paragraphs.append(f"<blockquote>{markup(text)}</blockquote>")
+    return "\n      ".join(paragraphs)
+
+
+def downloads():
+    labels = {**FORMAL, "summary": "Summary of Changes",
+              **{slug: chart[1] for slug, chart in CHARTS.items()}}
+    for slug, label in labels.items():
+        formats = ["PDF"]
+        if slug in FORMAL and slug != "article":
+            formats.append("DOCX")
+        links = [f'<a href="documents/{slug}.{fmt.lower()}" aria-label="{label} ({fmt})">{fmt}</a>'
+                 for fmt in formats]
+        yield f'<li><span>{label}</span>{" ".join(links)}</li>'
 
 
 def page(root, out, summary, revisions):
+    """Render HTML using the already built images for their intrinsic sizes."""
+    content = root / "citizen-petition"
+    article_title, article = parse_prose(content / "warrant-article.md")
     title, parts = summary
     suffix = ": Summary of Changes"
     if not title.endswith(suffix):
@@ -73,18 +110,12 @@ def page(root, out, summary, revisions):
     for kind, text in parts[1:]:
         tag = "h3" if kind == "heading" else "p"
         sections.append(f"<{tag}>{markup(text)}</{tag}>")
-    downloads = []
-    for slug, label in FORMAL.items():
-        links = f'<a href="documents/{slug}.pdf">{label} (PDF)</a>'
-        links += f' · <a href="documents/{slug}.docx" aria-label="{label} (DOCX)">DOCX</a>'
-        if slug == "article":
-            links += f' · revised <time datetime="{revisions["article"]}">{revisions["article"]:%B %d, %Y}</time>'
-        downloads.append(f"<li>{links}</li>")
     draft = revisions["draft"]
-    content = template(root, "index.html").substitute(
+    return template(root, "index.html").substitute(
         title=html.escape(title.removesuffix(suffix)), draft_iso=draft.isoformat(),
         draft=draft.strftime("%B %d, %Y"), intro=markup(parts[0][1]),
-        sections="\n      ".join(sections), charts=charts(root, out, draft.isoformat()),
-        downloads="\n        ".join(downloads))
-    (out / "index.html").write_text(content + "\n")
-    shutil.copyfile(root / "assets/style.css", out / "style.css")
+        article_iso=revisions["article"], article_date=revisions["article"].strftime("%B %d, %Y"),
+        article_title=html.escape(article_title),
+        article="\n      ".join(f"<p>{markup(text)}</p>" for _, text in article),
+        motion=motion_text(content / "motion.md"), sections="\n      ".join(sections),
+        charts=chart_sections(root, out), downloads="\n        ".join(downloads())) + "\n"

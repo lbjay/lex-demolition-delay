@@ -6,23 +6,59 @@
   <title>$title · 2027 Annual Town Meeting</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="contents">
+  <header>
+    <svg viewBox="0 0 64 58" aria-hidden="true">
+      <path d="M2 54h60M5 50h54M8 46h48M10 46V26h44v20M7 26v-3l25-10 25 10v3zM17 23h30
+        M27 15V8h10v7M25 8l7-5 7 5zM32 3V1M30 11v2m4-2v2
+        M14 29v14m4-14v14m5-14v14m18-14v14m5-14v14m4-14v14
+        M28 46V35a4 4 0 0 1 8 0v11M32 36v10M28 35h8"/>
+    </svg>
+    <p>Lexington, Massachusetts<span>2027 Annual Town Meeting</span></p>
+    <p>Working draft <time datetime="$draft_iso">$draft</time></p>
+  </header>
+  <nav aria-label="On this page">
+    <b>On this page</b>
+    <a href="#intro">Introduction</a>
+    <a href="#article">Warrant article</a>
+    <a href="#motion">Motion</a>
+    <a href="#summary">Summary of Changes</a>
+    <a href="#flowcharts">Flowcharts</a>
+    <a href="#downloads">Downloads</a>
+  </nav>
   <main>
-    <p>Lexington, Massachusetts · 2027 Annual Town Meeting<br>
-      Citizens’ petition · Working draft · <time datetime="$draft_iso">$draft</time></p>
-    <h1>$title</h1>
-    <p>$intro</p>
-    <section>
+    <section id="intro">
+      <p class="eyebrow">Citizens’ petition</p>
+      <h1>$title</h1>
+      <p>$intro</p>
+    </section>
+    <section id="article" class="document">
+      <div class="article-heading">
+        <h2>Warrant article</h2>
+        <p class="revision">Revised <time datetime="$article_iso">$article_date</time></p>
+      </div>
+      <h3>$article_title</h3>
+      $article
+    </section>
+    <section id="motion" class="document">
+      <h2>Motion</h2>
+      $motion
+    </section>
+    <section id="summary">
       <h2>Summary of Changes</h2>
       $sections
       <p><a href="documents/summary.pdf">Summary of changes (PDF)</a></p>
     </section>
-    $charts
-    <section>
-      <h2>Read the proposed text</h2>
+    <section id="flowcharts">
+      <h2>Flowcharts</h2>
+      $charts
+    </section>
+    <section id="downloads">
+      <h2>Downloads</h2>
       <ul>
         $downloads
       </ul>
+      <a href="#contents">Back to contents ↑</a>
     </section>
   </main>
 </body>

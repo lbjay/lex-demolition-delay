@@ -1,27 +1,166 @@
-body {
-  max-width: 56rem;
-  margin: 2rem auto;
-  padding: 0 1rem;
-  background: white;
-  color: black;
-  font-size: 1.2rem;
-  line-height: 1.5;
+:root {
+  --ink: #173249;
+  --teal: #17695f;
+  --line: #ccd8d9;
+  border-top: 5px solid var(--ink);
 }
 
-h1, h2 {
-  line-height: 1.15;
+body {
+  max-width: 68rem;
+  margin: 0 auto 5rem;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  color: #253540;
+  font: 1.125rem/1.62 Georgia, "Times New Roman", serif;
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 3rem clamp(3rem, 6vw, 5.5rem);
+}
+
+header, nav, .eyebrow, .revision, #downloads ul, main a {
+  font: 1rem/1.45 system-ui, sans-serif;
+}
+
+header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+svg {
+  width: 3.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+p { margin: 0; }
+p + p { margin-top: 1em; }
+header p:first-of-type { font: bold 1.4rem Georgia, "Times New Roman", serif; }
+header p:last-child { margin: 0 0 0 auto; text-align: right; font-weight: 600; }
+header span, header time, .revision {
+  display: block;
+  font: 0.9rem/1.5 system-ui, sans-serif;
+  color: #516472;
+}
+
+a { color: var(--teal); text-underline-offset: 0.2em; }
+a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+nav {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+  display: grid;
+}
+
+nav b, .eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+nav b { margin-bottom: 0.9rem; }
+nav a {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav a:hover, nav a:focus-visible { color: var(--teal); text-decoration: underline; }
+section { scroll-margin-top: 1.5rem; }
+section + section { margin-top: 2.5rem; }
+h1, h2, h3 { margin: 0 0 1rem; color: var(--ink); line-height: 1.2; text-wrap: balance; }
+h1 {
+  margin-block: 0.7rem 1.5rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+h2 { font-size: 2rem; }
+h3 { margin-top: 1.75rem; font-size: 1.4rem; }
+.document {
+  padding: clamp(1rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: #f6f9f9;
+}
+
+.article-heading, #motion h2 {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.article-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.article-heading h2 { margin: 0; }
+#article h3 { margin-top: 0; }
+.step { font-weight: bold; margin-top: 1.5rem; }
+.substep { margin-left: 1.25rem; }
+blockquote {
+  margin: 0.8rem 0;
+  padding-left: 1.1rem;
+  border-left: 3px solid #9dbdb8;
 }
 
 img {
   display: block;
   max-width: 100%;
   height: auto;
+  margin-block: 1.5rem;
 }
 
-@media (max-width: 32rem) {
-  body { margin: 1rem auto; font-size: 1rem; }
-  h1 { font-size: 1.75em; }
+#downloads ul { padding: 0; margin-bottom: 2rem; }
+#downloads li {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding: 0.9rem 0;
 }
 
-li { margin-block: 0.4rem; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+#downloads span { margin-right: auto; }
+#downloads li a { font-size: 0.9rem; font-weight: 600; }
+
+@media (max-width: 60rem) {
+  body { display: block; max-width: 48rem; }
+  nav { position: static; grid-template-columns: 1fr 1fr; margin-block: 1.5rem 2rem; }
+  nav b { grid-column: 1 / -1; }
+  nav a { padding-block: 0.55rem; }
+}
+
+@media (max-width: 36rem) {
+  body { font-size: 1.0625rem; line-height: 1.55; }
+  header { gap: 0.6rem; flex-wrap: wrap; padding-block: 1rem; }
+  header p:first-of-type { font-size: 1.15rem; }
+  header p:last-child { margin: 0; font-size: 0.85rem; }
+  header time { display: inline; margin-left: 0.4rem; }
+  svg { width: 2.75rem; }
+  nav { margin-block: 1.25rem; font-size: 0.9rem; }
+  h2 { font-size: 1.65rem; }
+  h3 { font-size: 1.25rem; }
+  section + section { margin-top: 1.75rem; }
+  #downloads li { gap: 0.6rem; }
+}
+
+@media (max-height: 26rem) {
+  nav { position: static; }
+}

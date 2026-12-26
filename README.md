@@ -2,6 +2,14 @@
 
 The working draft for Lexington’s 2027 Annual Town Meeting uses Markdown in `citizen-petition/`. The proposed motion and its explanatory summary are separately authored. Both full versions of Chapter 19 are generated from the numbered motion and the verified reference text.
 
+## Preview the layout while editing
+
+After the one-time setup below, run `./preview` from the repository root and open [http://127.0.0.1:8002/](http://127.0.0.1:8002/). Use `./preview --port 8001` if that port is busy. Stop with Ctrl+C.
+
+Save changes to `assets/style.css`, either HTML template, the article, motion, summary or revision dates. The browser reloads automatically. Restart the preview after editing Python code.
+
+The first run builds `dist/` if it is missing. After that, the preview renders the page in memory and reuses the last build’s charts and downloads. Run `.venv/bin/python -IB scripts/build.py` to refresh those files. Only the local preview includes the reload script. Run the full checks below before committing or publishing.
+
 ## Regenerate one item locally
 
 After the one-time setup below, run these commands from the repository root. For requests such as “regenerate the redline” or “regenerate the flowchart,” run only the matching command and link the local files it prints.
@@ -46,6 +54,8 @@ python -IB scripts/build.py
 node tests/site.mjs
 ```
 
+The downloads section offers PDFs for all seven items and Word files for the motion and both versions of Chapter 19. The chart images open their PDFs. The build keeps `documents/article.docx` available for existing links.
+
 Open `dist/index.html` locally. The browser test serves only the preview on loopback and checks all 15 paths at phone and desktop widths. To save screenshots, pass an existing directory outside the site as the argument to `node tests/site.mjs`.
 
 The build validates a temporary tree before updating `dist/`. For an independent preview, pass `--output` with a new directory name. The local preview and CI use the same public inputs. Keep generated files out of commits.
@@ -55,7 +65,7 @@ The build validates a temporary tree before updating `dist/`. For an independent
 - Edit only the approved source. Keep the motion link-free. Verify that the redline shows deletions in red strikethrough and additions in black on pale yellow, and that both readings reconstruct correctly.
 - The build applies each numbered instruction to the verified Chapter 19 text. Replacement prose, quoted strike and insert text, sub-steps and subsection letters come from the motion, so they can be edited, added or removed freely. Reletter sub-steps (a., b., …) and subsections (**A.**, **B.**, …) to stay consecutive. Each instruction heading must be listed in `REVIEWED` in `scripts/chapter.py`. Adding a heading or pointing one at a different provision needs a check of how it applies, plus an entry there. A failed build names the instruction and the text it could not apply.
 - After editing a public source in `citizen-petition/`, check each affected provision in [`docs/cross-references.md`](docs/cross-references.md) and update the table when the motion's provisions change.
-- Keep the article title and paragraphs in `warrant-article.md`. The summary title, introduction and two numbered sections supply the homepage and summary PDF. Update the appropriate date in `citizen-petition/revisions.json` for a new revision. Keep unresolved choices visible.
+- Keep the article title and paragraphs in `warrant-article.md`. The homepage uses the article and motion directly, along with the title, introduction and three numbered sections from the summary. Update the appropriate date in `citizen-petition/revisions.json` for a new revision. Keep unresolved choices visible.
 - Each chart file contains a title, an optional subtitle and one Mermaid block. A pinned browser renders the diagram once for the web image and searchable one-page PDF. Check both at normal size for clipped labels and misplaced arrows.
 - Review the two chart images, seven PDFs and four Word files alongside the page. Keep existing paths stable.
 

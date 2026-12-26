@@ -25,6 +25,13 @@ const server = createServer(async (request, response) => {
   response.writeHead(404).end();
 });
 
+const sections = ["intro", "article", "motion", "summary", "flowcharts", "downloads"];
+const plain = text => text.replace(/\s+/g, " ").trim();
+async function prose(name) {
+  const source = await readFile("citizen-petition/" + name + ".md", "utf8");
+  return plain(source.replace(/^(?:# |> ?)/gm, "").replaceAll("**", ""));
+}
+
 const browser = await puppeteer.launch({headless: "shell"});
 try {
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
@@ -38,15 +45,36 @@ try {
     assert.equal(response.status(), 200);
     const result = await page.evaluate(() => ({
       fits: document.documentElement.scrollWidth <= innerWidth,
-      headings: document.querySelectorAll("h3").length,
-      images: [...document.images].filter(img => img.complete && img.naturalWidth && img.alt).length,
-      urls: [...document.querySelectorAll("link, a")].map(el => el.href),
+      sections: [...document.querySelectorAll("main > section")].map(el => el.id),
+      toc: [...document.querySelectorAll("nav a")].map(el => el.hash.slice(1)),
+      article: [...document.querySelectorAll("#article > h3, #article > p")].map(el => el.innerText).join(" "),
+      motion: [...document.querySelectorAll("#motion > :not(h2)")].map(el => el.innerText).join(" "),
+      headings: document.querySelectorAll("#summary h3").length,
+      downloads: [...document.querySelectorAll("#downloads li a")].map(el => el.href),
+      images: [...document.images].filter(img => img.complete && img.naturalWidth && img.alt).map(img => img.src),
+      chartLinks: [...document.images].map(img => img.closest("a").href),
+      urls: [...document.querySelectorAll("link, a")].filter(el => !el.hash).map(el => el.href),
     }));
     assert.ok(result.fits);
+    assert.deepEqual(result.sections, sections);
+    assert.deepEqual(result.toc, sections);
+    assert.equal(plain(result.article), await prose("warrant-article"));
+    assert.equal(plain(result.motion), await prose("motion"));
     assert.equal(result.headings, 3);
-    assert.equal(result.images, 2);
-    assert.equal(new Set(result.urls).size, 14);
-    for (const href of [...result.urls, url + "index.html"]) {
+    assert.equal(result.images.length, 2);
+    assert.deepEqual(result.chartLinks, ["flowchart", "inventory-flowchart"].map(slug => url + "documents/" + slug + ".pdf"));
+    assert.equal(result.downloads.filter(href => href.endsWith(".pdf")).length, 7);
+    assert.deepEqual(result.downloads.filter(href => !href.endsWith(".pdf")),
+      ["motion", "redline", "amended-bylaw"].map(slug => url + "documents/" + slug + ".docx"));
+    assert.deepEqual(new Set(result.downloads), new Set(result.urls.filter(href => !href.endsWith(".css"))));
+    for (const id of [...sections, "contents"]) {
+      await page.click('a[href="#' + id + '"]');
+      await page.waitForFunction(target => location.hash === "#" + target &&
+        document.getElementById(target).getBoundingClientRect().top < innerHeight, {}, id);
+    }
+    const paths = new Set([...result.urls, ...result.images, url + "index.html", url + "documents/article.docx"]);
+    assert.equal(paths.size, 15);
+    for (const href of paths) {
       assert.ok(href.startsWith(url));
       const name = href.slice(url.length);
       const file = await fetch(href);

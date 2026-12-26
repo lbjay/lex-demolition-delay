@@ -32,17 +32,26 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = set()
+        self.ids = set()
+        self.targets = set()
 
     def handle_comment(self, comment):
         raise ValueError("Unexpected HTML comment")
 
     def handle_starttag(self, tag, attrs):
-        check(tag in "html head meta title link body main h1 h2 h3 p br time section a img ul li b".split(),
+        check(tag in ("html head meta title link body header svg path nav main h1 h2 h3 p br "
+                      "time section a img ul li b span div blockquote").split(),
               "Unexpected HTML element")
         for name, value in attrs:
-            check(name in "href src lang charset content rel name datetime width height alt aria-label".split(),
+            check(name in ("href src lang charset content rel name datetime width height alt "
+                           "aria-label aria-hidden id class viewbox d").split(),
                   "Unexpected HTML attribute")
-            if name in {"href", "src"}:
+            if name == "id":
+                check(value and value not in self.ids, "Empty or duplicate section ID")
+                self.ids.add(value)
+            elif name == "href" and tag == "a" and value and value.startswith("#"):
+                self.targets.add(value[1:])
+            elif name in {"href", "src"}:
                 self.links.add(value)
 
 
@@ -61,7 +70,11 @@ def files(out):
     public_text(source)
     page.feed(source)
     page.close()
-    check(page.links == EXPECTED - {"index.html"}, "Unexpected or missing site link")
+    check(page.targets <= page.ids, "Broken section link")
+    # Keep the article DOCX at its original URL. Older builds also link to it.
+    allowed = EXPECTED - {"index.html"}
+    check(allowed - {"documents/article.docx"} <= page.links <= allowed,
+          "Unexpected or missing site link")
     css = (out / "style.css").read_text()
     public_text(css)
     check(not re.search(r"url\s*\(|@import|/\*", css, re.I), "Unexpected CSS reference")

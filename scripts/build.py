@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+import shutil
 import sys
 from datetime import date
 from pathlib import Path
@@ -70,7 +71,9 @@ def build(output):
         docs = stage / "documents"
         docs.mkdir(parents=True)
         summary, blocks = documents.generate(ROOT, docs, revisions["draft"], revisions["article"])
-        website.page(ROOT, stage, summary, revisions)
+        website.charts(ROOT, stage, revisions["draft"].isoformat())
+        (stage / "index.html").write_text(website.page(ROOT, stage, summary, revisions))
+        shutil.copyfile(ROOT / "assets/style.css", stage / "style.css")
         validate.files(stage)
         validate.documents(ROOT, docs, blocks)
         if output.exists():
