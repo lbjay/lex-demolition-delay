@@ -4,10 +4,13 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
+from reportlab.pdfgen.canvas import Canvas
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import chapter
+import chapter_layout
 import combined_motion
 import compare
 import documents
@@ -139,6 +142,22 @@ class BuildTests(unittest.TestCase):
         by_key = self.amend_edited(first + "   b.", "   a.")
         self.assertEqual(by_key["19-2/SB/B"].new, by_key["19-2/SB/B"].old)
         self.assertIsNone(by_key["19-2/SB/C"].new)
+
+    def test_struck_paragraph_alignment(self):
+        """Strikes on wrapped lines must start at the paragraph's indent."""
+        block = chapter.Block("1", "def_item", "C.", "Struck provision text. " * 20, None)
+        paragraph = chapter_layout.redline_paragraph(block, chapter_layout.styles())
+        canvas = Canvas(str(self.path / "strike.pdf"))
+        starts = []
+        canvas.line = lambda x1, y1, x2, y2: starts.append((round(y1, 1), x1))
+        paragraph.wrapOn(canvas, 300, 700)
+        paragraph.drawOn(canvas, 0, 0)
+        lines = {}
+        for y, x in starts:
+            lines[y] = min(x, lines.get(y, x))
+        self.assertGreater(len(lines), 2)
+        for x in lines.values():
+            self.assertAlmostEqual(x, 18, places=1)
 
     def test_section_replacement(self):
         motion = """Move that the Town amend Chapter 19.

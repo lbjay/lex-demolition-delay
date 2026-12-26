@@ -119,7 +119,10 @@ def redline_paragraph(block, s):
         return Paragraph(highlighted(compose(block, label, markup(block.new), kind)), s[kind])
     if block.new is None:
         plain = f"{block.label} — {block.old}" if kind == "def" else f"{block.label} {block.old}".strip()
-        text = deleted(f"{plain} {block.history}".strip())
+        first, space, rest = f"{plain} {block.history}".strip().partition(" ")
+        # Use two runs. ReportLab 5.1.0 ignores the left indent when it strikes the
+        # wrapped lines of a paragraph that has only one.
+        text = deleted(first + space) + (deleted(rest) if rest else "")
         return Paragraph(text, s[kind])
     if block.new_label != block.label:
         label = f"{deleted(block.label)} {added(block.new_label)}" if block.label else added(block.new_label)
