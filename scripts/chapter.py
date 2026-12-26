@@ -52,6 +52,7 @@ REVIEWED = {
     "At the end of § 19-3D, insert the following.",
     "Strike § 19-3F(3) and insert the following.",
     "After § 19-3F, insert the following subsection.",
+    "After § 19-3G, insert the following subsection.",
     "Amend § 19-8 as follows.",
     "At the end of § 19-8, insert the following.",
     "Strike § 19-8 in its entirety and insert the following.",

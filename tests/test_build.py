@@ -104,9 +104,11 @@ class BuildTests(unittest.TestCase):
         )
         self.assertNotIn("19-2/STATE INVENTORY", by_key)
         changed = {b.key for b in blocks if b.key.startswith("19-3/") and b.new != b.old}
-        self.assertEqual(changed, {"19-3/A", "19-3/G"})
+        self.assertEqual(changed, {"19-3/A", "19-3/G", "19-3/H"})
         self.assertIsNone(by_key["19-3/G"].old)
-        self.assertEqual(blocks[blocks.index(by_key["19-3/F(3)"]) + 1].key, "19-3/G")
+        self.assertIsNone(by_key["19-3/H"].old)
+        after_f = blocks.index(by_key["19-3/F(3)"]) + 1
+        self.assertEqual([b.key for b in blocks[after_f:after_f + 2]], ["19-3/G", "19-3/H"])
         self.assertEqual(
             by_key["19-8"].new,
             "Notice and criteria for inclusion in the Cultural Resources Inventory.",

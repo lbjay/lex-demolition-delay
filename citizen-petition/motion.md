@@ -22,7 +22,11 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
 > **G. Change of ownership.** A transfer of title to a building shall not, by itself, require further Commission review under this section or restart the delay under Subsection F(3), unless it constitutes an arm’s-length transfer of ownership and control.
 
-6. Amend § 19-8 as follows.
+6. After § 19-3G, insert the following subsection.
+
+> **H. Expiration of review.** Notwithstanding Subsection F, the outcome of a review under this section expires one year after a demolition permit could first be issued under Subsection C or F, unless demolition has begun under a valid permit. After expiration, demolition requires a new application and review. Time during an appeal or court action concerning the permit or the outcome of review does not count toward the year. No outcome of review shall expire under this subsection before July 1, 2028.
+
+7. Amend § 19-8 as follows.
 
    a. Strike the heading and insert “Notice and criteria for inclusion in the Cultural Resources Inventory.”
 
