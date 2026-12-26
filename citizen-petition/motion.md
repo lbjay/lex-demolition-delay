@@ -6,7 +6,7 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
 2. In § 19-2, amend the definition of SIGNIFICANT BUILDING as follows.
 
-   a. In paragraph B, strike “including those buildings listed for which complete surveys may be pending; or” and insert “and is the subject of a Massachusetts Cultural Resource Information System Form that indicates historic or architectural significance.”
+   a. In paragraph B, strike “including those buildings listed for which complete surveys may be pending; or” and insert “and is identified in a Massachusetts Cultural Resource Information System form that describes the historic or architectural significance of the building or of an area that includes it.”
 
    b. Strike paragraph C in its entirety.
 

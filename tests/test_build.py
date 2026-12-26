@@ -98,8 +98,9 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(
             by_key["19-2/SB/B"].new,
             "Is included in the Cultural Resources Inventory prepared by the Commission "
-            "and is the subject of a Massachusetts Cultural Resource Information System Form "
-            "that indicates historic or architectural significance.",
+            "and is identified in a Massachusetts Cultural Resource Information System form "
+            "that describes the historic or architectural significance of the building or of an "
+            "area that includes it.",
         )
         self.assertNotIn("19-2/STATE INVENTORY", by_key)
         changed = {b.key for b in blocks if b.key.startswith("19-3/") and b.new != b.old}
