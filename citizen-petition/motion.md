@@ -22,7 +22,7 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
 5. After § 19-3F, insert the following subsection.
 
-> **G. Change of ownership.** A transfer of title to a building shall not, by itself, require further Commission review under this section or restart the delay under Subsection F(3), unless it constitutes an arm’s-length transfer of ownership and control.
+> **G. Change of ownership.** Upon an arm’s-length transfer of ownership and control of a building, the Commission may require a new hearing under Subsection B, in which case Subsections C through F shall apply anew. No other transfer of title shall, by itself, require further review or restart the delay under Subsection F(3).
 
 6. After § 19-3G, insert the following subsection.
 

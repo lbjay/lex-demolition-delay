@@ -1,5 +1,11 @@
 # Revision history
 
+**December 26, 2026** — Clarified that the Historical Commission may require a new hearing following an arm’s-length transfer of ownership and control. The earlier wording left the consequences of such a transfer unspecified.
+
+**December 26, 2026** — Limited significance determinations and Cultural Resources Inventory listings to whole buildings by removing "or portion thereof" from the definition of SIGNIFICANT BUILDING and from § 19-8. This prevents a listed portion of a building from being used to measure the 50% demolition limits. The public safety provision in § 19-6 still covers portions of structures.
+
+**December 26, 2026** — Clarified that a locally listed building qualifies for review only if a MACRIS form identifies it and describes the historic or architectural significance of the building or of an area that includes it. The earlier wording did not say whether an area form was sufficient.
+
 **December 24, 2026** — Replaced the separate definition of substantial partial demolition with a single definition of DEMOLITION. Work now counts as demolition if it removes more than 50% of the area of a building's exterior walls or of its roof, rather than of its framing. Work within any three-year period is counted together. Removed the express reference to relocating a building off its lot and the exception for structurally deficient framing.
 
 **December 18, 2026** — Replaced the provisions on the continuing effect of review, including the two-year reliance period, with a narrower provision on changes of ownership. A transfer of title does not by itself require further Commission review or restart the delay, unless it is an arm’s-length transfer of ownership and control. The provision no longer states that later owners may rely on a completed review, or that it applies to reviews completed before it takes effect.
