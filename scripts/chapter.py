@@ -262,8 +262,20 @@ class Instruction:
                 self.unchanged(section).new = match[1]
             elif match := re.fullmatch(r"At the end of the section, insert “([^”]+)”", text):
                 self.append(section, match[1])
+            elif match := re.fullmatch(r"In the first sentence, strike “([^”]+)” and insert “([^”]+)”\.?",
+                                       text):
+                self.edit_first_sentence(section, *match.groups())
             else:
                 raise MotionError(f"Unsupported sub-step: {text[:80]!r}")
+
+    def edit_first_sentence(self, section, old, new):
+        paragraphs = [b for b in self.chapter if b.key.startswith(section + "/")]
+        if len(paragraphs) != 1 or paragraphs[0].kind != "text":
+            raise MotionError(f"Expected one unnumbered paragraph in § {section}")
+        block = paragraphs[0]
+        if old not in re.split(r"(?<=\.) (?=[A-Z])", block.new or "")[0]:
+            raise MotionError(f"Expected “{old}” in the first sentence of § {section}")
+        substitute(block, old, new)
 
     def append(self, key, text):
         block = self.block(key)

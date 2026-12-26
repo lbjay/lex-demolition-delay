@@ -92,7 +92,8 @@ class BuildTests(unittest.TestCase):
         self.assertEqual([b.reading(False) for b in blocks if b.old is not None], before)
         by_key = {b.key: b for b in blocks}
         intro = by_key["19-2/SIGNIFICANT BUILDING"]
-        self.assertEqual(intro.new, intro.old)
+        self.assertEqual(intro.new, intro.old.replace("building or portion thereof", "building"))
+        self.assertNotIn("portion", intro.new)
         self.assertIsNone(by_key["19-2/SB/C"].new)
         self.assertEqual(by_key["19-2/SB/A"].new, by_key["19-2/SB/A"].old)
         self.assertEqual(
@@ -116,8 +117,9 @@ class BuildTests(unittest.TestCase):
         notice = by_key["19-8/1"]
         self.assertEqual(
             notice.new,
-            notice.old + " The Commission may add a building or portion thereof to the Cultural "
-            "Resources Inventory only if it finds the building or portion to be historically "
+            notice.old.replace("building or portion thereof", "building")
+            + " The Commission may add a building to the Cultural "
+            "Resources Inventory only if it finds the building to be historically "
             "or architecturally significant in terms of period, style, method of building construction, "
             "or association with a famous architect or builder.",
         )
@@ -141,8 +143,8 @@ class BuildTests(unittest.TestCase):
 
     def test_structural_edits(self):
         motion = (ROOT / "citizen-petition/motion.md").read_text()
-        first = motion[motion.index("   a. In paragraph B"):motion.index("   b. Strike paragraph C")]
-        by_key = self.amend_edited(first + "   b.", "   a.")
+        first = motion[motion.index("   b. In paragraph B"):motion.index("   c. Strike paragraph C")]
+        by_key = self.amend_edited(first + "   c.", "   b.")
         self.assertEqual(by_key["19-2/SB/B"].new, by_key["19-2/SB/B"].old)
         self.assertIsNone(by_key["19-2/SB/C"].new)
 
@@ -189,6 +191,10 @@ class BuildTests(unittest.TestCase):
         cases = {
             "not in REVIEWED": ("strike Subsection A and", "strike Subsection B and"),
             "exactly once": ("strike “including those buildings", "strike “including those sites"),
+            "in the first sentence": (
+                "In the first sentence, strike “building or portion thereof”",
+                "In the first sentence, strike “Said notice”",
+            ),
             "already defined": (
                 "After § 19-3F, insert the following subsection.\n\n> **G. Change of ownership.**",
                 "In § 19-2, insert the following definitions in alphabetical order.\n\n> **DEMOLITION** —",

@@ -7,11 +7,11 @@ Instructions are identified by their headings because their numbers change. Char
 | Provision | Motion instruction | Warrant article | Summary of Changes | Process chart (`flowchart.md`) | Significance chart (`inventory-flowchart.md`) |
 | --- | --- | --- | --- | --- | --- |
 | § 19-2 DEMOLITION, DEMOLITION PERMIT | Strike the definition of DEMOLITION; insert the following definition | “the definitions of demolition” | 1 | `WORK` | |
-| § 19-2 SIGNIFICANT BUILDING B–C | Amend the definition of SIGNIFICANT BUILDING | “significant building” | 2 | `LISTED`, `LOCAL` | `REGISTER`, `NATIONAL`, `LOCAL`, `FORM`, `BOTH`, `OUT` |
+| § 19-2 SIGNIFICANT BUILDING introductory text and B–C | Amend the definition of SIGNIFICANT BUILDING | “significant building” | 2 | `LISTED`, `LOCAL` | `DISTRICT`, `REGISTER`, `NATIONAL`, `LOCAL`, `FORM`, `BOTH`, `OUT` |
 | § 19-3A referral and significance date | Strike Subsection A | “the basis … of Historical Commission determinations” | 1 and 2 | `FILE`, `LISTED`, `LOCAL`, `WORK`, `SKIP`, `REFER` | `DATE`, `DISTRICT`, `OUT` |
 | § 19-3G continuing effect of review | After § 19-3F, insert the following subsection | “the … continuing effect of Historical Commission determinations” | 3 | Pending | |
 | § 19-3H expiration of review | After § 19-3G, insert the following subsection | “the … continuing effect of Historical Commission determinations” | 3 | Pending | |
-| § 19-8 heading and significance finding for new Inventory listings | Amend § 19-8 as follows | “the process of inclusion of buildings on the Cultural Resources Inventory” | 2 | | |
+| § 19-8 heading, whole-building listings and significance finding for new Inventory listings | Amend § 19-8 as follows | “the process of inclusion of buildings on the Cultural Resources Inventory” | 2 | | |
 
 ## Other dependencies
 
