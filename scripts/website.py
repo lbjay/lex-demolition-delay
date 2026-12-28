@@ -36,11 +36,11 @@ def chart_source(path):
     if table:
         for line in table.splitlines():
             cells = [cell.strip() for cell in line[1:-1].split("|")]
-            if not line.endswith("|") or not line.startswith("|") or len(cells) != 4 or not all(cells):
-                raise ValueError(f"Expected four comparison columns in {path.name}")
+            if not line.endswith("|") or not line.startswith("|") or len(cells) != 3 or not all(cells):
+                raise ValueError(f"Expected three comparison columns in {path.name}")
             rows.append(cells)
-        if len(rows) != 6 or rows.pop(1) != ["---"] * 4:
-            raise ValueError(f"Expected a header and four comparison rows in {path.name}")
+        if len(rows) != 5 or rows.pop(1) != ["---"] * 3:
+            raise ValueError(f"Expected a header and three comparison rows in {path.name}")
     return title, subtitle, diagram, rows, note
 
 

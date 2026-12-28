@@ -66,7 +66,7 @@ try {
     const chart = await readFile("citizen-petition/flowchart.md", "utf8");
     const rows = chart.split("\n").filter(line => line.startsWith("| ") && !line.startsWith("| ---"))
       .map(line => line.split("|").slice(1, -1).map(cell => cell.trim()));
-    assert.equal(rows.length, 5);
+    assert.equal(rows.length, 4);
     assert.deepEqual(result.comparison, rows);
     assert.equal(result.images.length, 1);
     assert.deepEqual(result.chartLinks, [url + "documents/flowchart.pdf"]);

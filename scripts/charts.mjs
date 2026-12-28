@@ -29,10 +29,10 @@ async function render(name) {
     'height:1055px;display:flex;flex-direction:column;align-items:center;font:15px Arial,sans-serif}' +
     'h1{margin:0 0 10px;font-size:21px;text-align:center} main{flex:1;min-height:0;width:100%;' +
     'display:flex;align-items:center;justify-content:center;margin:12px 0} header{text-align:center} footer{font-size:12px}' +
-    'table{width:100%;border-collapse:collapse;margin-bottom:8px;color:#173249;font:11.5px/1.25 Arial}' +
+    'table{width:100%;border-collapse:collapse;margin-bottom:8px;color:#173249;font:13px/1.25 Arial}' +
     'th,td{padding:5px 7px;text-align:left;vertical-align:top;border-bottom:1px solid #ccd8d9}' +
-    'thead{background:#173249;color:white} tbody th{color:#12645c;width:14%}' +
-    'td{width:32%} td:last-child{background:#edf8f5;width:21%}' +
+    'thead{background:#173249;color:white} tbody th{color:#12645c;width:18%}' +
+    'td{width:41%} td:last-child{background:#edf8f5}' +
     '.note{font-size:11px;margin:0 0 8px;width:100%;color:#173249}' +
     'svg{max-width:none!important}</style></head><body><h1></h1><header></header><main>' +
     new TextDecoder().decode(data) + '</main>' + source.comparison + '<footer></footer></body></html>');

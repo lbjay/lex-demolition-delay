@@ -132,7 +132,7 @@ img {
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 1rem;
-  font: 0.92rem/1.45 system-ui, sans-serif;
+  font: 1rem/1.45 system-ui, sans-serif;
 }
 #flowcharts th, #flowcharts td {
   padding: 0.65rem;
@@ -142,8 +142,9 @@ img {
 }
 #flowcharts thead { background: var(--ink); color: white; }
 #flowcharts tbody th { color: var(--teal); }
-#flowcharts tbody th { width: 17%; }
-#flowcharts td:last-child { background: #edf8f5; width: 23%; }
+#flowcharts tbody th { width: 18%; }
+#flowcharts td { width: 41%; }
+#flowcharts td:last-child { background: #edf8f5; }
 #flowcharts .note { margin-bottom: 1rem; font: 0.9rem/1.45 system-ui, sans-serif; }
 
 #downloads ul { padding: 0; margin-bottom: 2rem; }
@@ -168,7 +169,8 @@ img {
 @media (max-width: 36rem) {
   #flowcharts tr { display: grid; grid-template-columns: 1fr 1fr; }
   #flowcharts thead th:first-child { display: none; }
-  #flowcharts tbody th, #flowcharts tr > :last-child { grid-column: 1 / -1; width: auto; }
+  #flowcharts tbody th { grid-column: 1 / -1; }
+  #flowcharts tbody th, #flowcharts td { width: auto; }
   #flowcharts th, #flowcharts td { padding: 0.5rem; font-size: 0.92rem; }
   body { font-size: 1.0625rem; line-height: 1.55; }
   header { gap: 0.6rem; flex-wrap: wrap; padding-block: 1rem; }

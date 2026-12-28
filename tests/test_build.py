@@ -62,12 +62,11 @@ class BuildTests(unittest.TestCase):
     def test_chart_comparison(self):
         path = self.path / "chart.md"
         source = ("# Fixture\n\n```mermaid\nflowchart TD\nA-->B\n```\n\n"
-                  "| Step | Today | Proposed | Effect |\n| --- | --- | --- | --- |\n"
-                  "| 1 | Old | New | D |\n| 2 | A & B | C | E |\n| 3 | Before | <after> | F |\n"
-                  "| 4 | G | H | I |")
+                  "| Step | Today | Proposed |\n| --- | --- | --- |\n"
+                  "| 1 | Old | New |\n| 2 | A & B | C |\n| 3 | Before | <after> |")
         path.write_text(source)
         rows = website.chart_source(path)[3]
-        self.assertEqual(len(rows), 5)
+        self.assertEqual(len(rows), 4)
         self.assertIn("A &amp; B", website.comparison(rows))
         self.assertIn("&lt;after&gt;", website.comparison(rows))
         path.write_text(source + "\n\nSources & notes")
