@@ -29,9 +29,11 @@ def parse_prose(path, summary=False):
         else:
             parts.append(("body", " ".join(block.splitlines())))
     if summary:
-        if [k for k, _ in parts] != ["body"] + ["heading", "body"] * 3:
+        kinds = " ".join(kind for kind, _ in parts)
+        if not re.fullmatch(r"body(?: heading(?: body)+){3}", kinds):
             raise ValueError("Expected an introduction and three summary sections")
-        for i, (_, heading) in enumerate(parts[1::2], 1):
+        headings = (text for kind, text in parts if kind == "heading")
+        for i, heading in enumerate(headings, 1):
             if not heading.startswith(f"{i}. "):
                 raise ValueError("Unexpected summary numbering")
     return title[2:], parts

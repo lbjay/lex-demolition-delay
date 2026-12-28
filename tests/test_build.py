@@ -36,6 +36,21 @@ class BuildTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             documents.parse_prose(source)
 
+    def test_summary_paragraphs(self):
+        source = self.path / "summary.md"
+        summary = ("# Summary\n\nIntro\n\n## 1. First\n\nA\n\n"
+                   "## 2. Second\n\nB\n\nC\n\n## 3. Third\n\nD")
+        source.write_text(summary)
+        _, parts = documents.parse_prose(source, summary=True)
+        self.assertEqual(parts[4:6], [("body", "B"), ("body", "C")])
+
+        for broken in (summary.replace("Intro\n\n", ""), summary.replace("B\n\nC\n\n", ""),
+                       summary.replace("3. Third", "4. Third"), summary + "\n\n## 4. Extra\n\nE"):
+            with self.subTest(broken=broken):
+                source.write_text(broken)
+                with self.assertRaises(ValueError):
+                    documents.parse_prose(source, summary=True)
+
     def test_ambiguous_and_missing_targets(self):
         block = chapter.Block("example", "sub", "A.", "one one", "one one")
         for phrase in ("one", "two"):
