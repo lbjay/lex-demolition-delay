@@ -40,11 +40,11 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         check(tag in ("html head meta title link body header svg path nav main h1 h2 h3 p br "
-                      "time section a img ul li b span div blockquote").split(),
+                      "time section a img ul li b span div blockquote table thead tbody tr th td").split(),
               "Unexpected HTML element")
         for name, value in attrs:
             check(name in ("href src lang charset content rel name datetime width height alt "
-                           "aria-label aria-hidden id class viewbox d").split(),
+                           "aria-label aria-hidden id class viewbox d scope").split(),
                   "Unexpected HTML attribute")
             if name == "id":
                 check(value and value not in self.ids, "Empty or duplicate section ID")
@@ -64,7 +64,7 @@ def files(out):
         check(p.is_file() and p.stat().st_nlink == 1 and p.stat().st_size,
               "Unexpected directory, shared file or empty file")
         paths.add(p.relative_to(out).as_posix())
-    check(paths == EXPECTED, "Site file list differs from the 15 approved paths")
+    check(paths == EXPECTED, "Site file list differs from the 13 approved paths")
     page = Page()
     source = (out / "index.html").read_text()
     public_text(source)
@@ -149,15 +149,17 @@ def documents(root, out, blocks, *, slugs=PDFS):
     for slug in slugs:
         text = pdf_text(out / f"{slug}.pdf")
         if slug in CHARTS:
-            title, subtitle, diagram = chart_source(root / f"citizen-petition/{slug}.md")
+            title, subtitle, diagram, rows, note = chart_source(root / f"citizen-petition/{slug}.md")
             check(text.count("\f") == 1 and compact(title) in compact(text), "Invalid chart PDF")
             # Read in drawing order so adjacent columns do not interrupt a label.
             raw = compact(subprocess.check_output(
                 ["pdftotext", "-raw", str(out / f"{slug}.pdf"), "-"], encoding="utf-8"))
-            labels = re.findall(r'\[\(?"([^"]+)"|-->\|([^|]+)\|', diagram)
+            labels = re.findall(r'(?:\[|\{\{)\(?"([^"]+)"|-->\|([^|]+)\|', diagram)
             check(labels and compact(subtitle or "") in raw and all(
-                compact((node or edge).replace("<br/>", " ")) in raw for node, edge in labels
+                compact(re.sub(r"<[^>]+>", " ", node or edge)) in raw for node, edge in labels
             ), f"Missing PDF chart label in {slug}")
+            check(all(compact(cell) in raw for row in [*rows, [note or ""]] for cell in row),
+                  f"Missing PDF comparison text in {slug}")
             continue
         body = re.sub(r"(?m)^.*· working draft · \d{4}-\d\d-\d\d\s+Page \d+\s*$", "", text)
         if slug in FORMAL:

@@ -16,10 +16,8 @@ from combined_motion import markup, parse
 from documents import parse_prose
 
 CHARTS = {
-    "flowchart": ("flowchart.jpg", "One-page process flow chart",
-                  "Open the proposed demolition review process from application to permit issuance"),
-    "inventory-flowchart": ("inventory-flowchart.png", "Significant building flow chart",
-                            "Open the National Register and Inventory criteria for a significant building"),
+    "flowchart": ("flowchart.jpg", "Proposed demolition review and comparison",
+                  "Open the proposed demolition review process and comparison with current rules"),
 }
 FORMAL = {
     "article": "Warrant article", "motion": "Motion",
@@ -30,10 +28,32 @@ FORMAL = {
 def chart_source(path):
     source = path.read_text().strip()
     match = re.fullmatch(r"# ([^\n]+)\n\n(?:\*\*([^\n]+)\*\*\n\n)?"
-                         r"\x60{3}mermaid\n(.+?)\n\x60{3}", source, re.S)
+                         r"\x60{3}mermaid\n(.+?)\n\x60{3}(?:\n\n(\|.+\|)(?:\n\n([^|\n]+))?)?", source, re.S)
     if not match or re.search(r"https?:|file:|javascript:|\x60|^\s*click\b", match[3], re.I | re.M):
         raise ValueError(f"Expected a local Mermaid diagram in {path.name}")
-    return match.groups()
+    title, subtitle, diagram, table, note = match.groups()
+    rows = []
+    if table:
+        for line in table.splitlines():
+            cells = [cell.strip() for cell in line[1:-1].split("|")]
+            if not line.endswith("|") or not line.startswith("|") or len(cells) != 4 or not all(cells):
+                raise ValueError(f"Expected four comparison columns in {path.name}")
+            rows.append(cells)
+        if len(rows) != 6 or rows.pop(1) != ["---"] * 4:
+            raise ValueError(f"Expected a header and four comparison rows in {path.name}")
+    return title, subtitle, diagram, rows, note
+
+
+def comparison(rows, note=None):
+    if not rows:
+        return ""
+    header = "".join(f'<th scope="col">{html.escape(cell)}</th>' for cell in rows[0])
+    body = "".join(
+        f'<tr><th scope="row">{html.escape(label)}</th>'
+        + "".join(f"<td>{html.escape(cell)}</td>" for cell in cells) + "</tr>"
+        for label, *cells in rows[1:])
+    table = f"<table><thead><tr>{header}</tr></thead><tbody>{body}</tbody></table>"
+    return table + (f'<p class="note">{html.escape(note)}</p>' if note else "")
 
 
 def template(root, name):
@@ -44,8 +64,9 @@ def charts(root, out, revision, *, slugs=CHARTS):
     sources = {slug: chart_source(root / "citizen-petition" / f"{slug}.md") for slug in slugs}
     with TemporaryDirectory() as temp:
         work = Path(temp)
-        for slug, (title, subtitle, diagram) in sources.items():
-            data = dict(title=title, subtitle=subtitle, diagram=diagram, revision=revision)
+        for slug, (title, subtitle, diagram, rows, note) in sources.items():
+            data = dict(title=title, subtitle=subtitle, diagram=diagram, revision=revision,
+                        comparison=comparison(rows, note))
             (work / f"{slug}.json").write_text(json.dumps(data))
         env = dict(os.environ, PUPPETEER_CACHE_DIR=str(root / "node_modules/.cache/puppeteer"))
         subprocess.run(["node", "scripts/charts.mjs", temp, *sources], cwd=root,
@@ -63,10 +84,11 @@ def charts(root, out, revision, *, slugs=CHARTS):
 def chart_sections(root, out):
     sections = []
     for slug, (filename, caption, alt) in CHARTS.items():
-        title, _, _ = chart_source(root / "citizen-petition" / f"{slug}.md")
+        title, subtitle, _, rows, note = chart_source(root / "citizen-petition" / f"{slug}.md")
         with Image.open(out / filename) as image:
             sections.append(template(root, "chart.html").substitute(
-                title=html.escape(title), slug=slug, image=filename, width=image.width,
+                title=html.escape(title), subtitle=html.escape(subtitle or ""),
+                slug=slug, image=filename, width=image.width, comparison=comparison(rows, note),
                 height=image.height, alt=alt, caption=caption))
     return "\n      ".join(sections)
 

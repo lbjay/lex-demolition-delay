@@ -28,9 +28,14 @@ async function render(name) {
     '<style>' + css + ' @page{size:letter;margin:0} body{margin:0;padding:32px;box-sizing:border-box;' +
     'height:1055px;display:flex;flex-direction:column;align-items:center;font:15px Arial,sans-serif}' +
     'h1{margin:0 0 10px;font-size:21px;text-align:center} main{flex:1;min-height:0;width:100%;' +
-    'display:flex;align-items:center;justify-content:center;margin:12px 0} footer{font-size:12px}' +
+    'display:flex;align-items:center;justify-content:center;margin:12px 0} header{text-align:center} footer{font-size:12px}' +
+    'table{width:100%;border-collapse:collapse;margin-bottom:8px;color:#173249;font:11.5px/1.25 Arial}' +
+    'th,td{padding:5px 7px;text-align:left;vertical-align:top;border-bottom:1px solid #ccd8d9}' +
+    'thead{background:#173249;color:white} tbody th{color:#12645c;width:14%}' +
+    'td{width:32%} td:last-child{background:#edf8f5;width:21%}' +
+    '.note{font-size:11px;margin:0 0 8px;width:100%;color:#173249}' +
     'svg{max-width:none!important}</style></head><body><h1></h1><header></header><main>' +
-    new TextDecoder().decode(data) + '</main><footer></footer></body></html>');
+    new TextDecoder().decode(data) + '</main>' + source.comparison + '<footer></footer></body></html>');
   await page.evaluate(async ({title, subtitle, revision, diagram}) => {
     document.title = title;
     document.querySelector("h1").textContent = title;
@@ -45,9 +50,9 @@ async function render(name) {
     svg.style.width = box.width * scale + "px";
     svg.style.height = box.height * scale + "px";
     await document.fonts.ready;
-    const normalize = text => text.replaceAll(/<br\s*\/?>|\s/g, "");
+    const normalize = text => text.replaceAll(/<[^>]+>|\s/g, "");
     const labels = [...svg.querySelectorAll(".nodeLabel, .edgeLabel")].map(el => normalize(el.textContent));
-    for (const match of diagram.matchAll(/\[+\(?"([^"]+)"|-->\|([^|]+)\|/g)) {
+    for (const match of diagram.matchAll(/(?:\[+|\{\{)\(?"([^"]+)"|-->\|([^|]+)\|/g)) {
       if (!labels.includes(normalize(match[1] || match[2]))) throw new Error("Missing chart label");
     }
     for (const el of svg.querySelectorAll("foreignObject > div")) {

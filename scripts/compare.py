@@ -29,8 +29,7 @@ def word_body(path):
 
 
 # Chart rendering is not byte-for-byte repeatable, so images follow their sources.
-IMAGES = {"flowchart.jpg": "citizen-petition/flowchart.md",
-          "inventory-flowchart.png": "citizen-petition/inventory-flowchart.md"}
+IMAGES = {"flowchart.jpg": "citizen-petition/flowchart.md"}
 
 
 def same(name, a, b, sources):
@@ -86,6 +85,8 @@ def report(base, base_site, head, head_site):
         if status != "unchanged" and name.endswith(".pdf"):
             changed.append(name)
         out.append(f"| `{name}` | {status} |")
+    built = {p.relative_to(base_site).as_posix() for p in base_site.rglob("*") if p.is_file()}
+    out += [f"| `{name}` | removed |" for name in sorted(built - validate.EXPECTED)]
     out.append("")
     out += ["PDFs are compared by text, Word files by document body and chart images by "
             "their Markdown source.", ""]

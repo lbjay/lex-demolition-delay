@@ -18,7 +18,6 @@ After the one-time setup below, run these commands from the repository root. For
 | --- | --- |
 | `./regenerate redline` | `redline.pdf`, `redline.docx` |
 | `./regenerate flowchart` | `flowchart.pdf`, `flowchart.jpg` (proposed process) |
-| `./regenerate inventory-flowchart` | `inventory-flowchart.pdf`, `inventory-flowchart.png` |
 | `./regenerate amended-bylaw` | `amended-bylaw.pdf`, `amended-bylaw.docx` |
 | `./regenerate motion` | `motion.pdf`, `motion.docx` |
 | `./regenerate article` | `article.pdf`, `article.docx` |
@@ -54,9 +53,9 @@ python -IB scripts/build.py
 node tests/site.mjs
 ```
 
-The downloads section offers PDFs for all seven items and Word files for the motion and both versions of Chapter 19. The chart images open their PDFs. The build keeps `documents/article.docx` available for existing links.
+The downloads section offers PDFs for all six items and Word files for the motion and both versions of Chapter 19. The chart image opens its PDF. The build keeps `documents/article.docx` available for existing links.
 
-Open `dist/index.html` locally. The browser test serves only the preview on loopback and checks all 15 paths at phone and desktop widths. To save screenshots, pass an existing directory outside the site as the argument to `node tests/site.mjs`.
+Open `dist/index.html` locally. The browser test serves only the preview on loopback and checks all 13 paths at phone and desktop widths. To save screenshots, pass an existing directory outside the site as the argument to `node tests/site.mjs`.
 
 The build validates a temporary tree before updating `dist/`. For an independent preview, pass `--output` with a new directory name. The local preview and CI use the same public inputs. Keep generated files out of commits.
 
@@ -66,8 +65,8 @@ The build validates a temporary tree before updating `dist/`. For an independent
 - The build applies each numbered instruction to the verified Chapter 19 text. Replacement prose, quoted strike and insert text, sub-steps and subsection letters come from the motion, so they can be edited, added or removed freely. Reletter sub-steps (a., b., …) and subsections (**A.**, **B.**, …) to stay consecutive. Each instruction heading must be listed in `REVIEWED` in `scripts/chapter.py`. Adding a heading or pointing one at a different provision needs a check of how it applies, plus an entry there. A failed build names the instruction and the text it could not apply.
 - After editing a public source in `citizen-petition/`, check each affected provision in [`docs/cross-references.md`](docs/cross-references.md) and update the table when the motion's provisions change.
 - Keep the article title and paragraphs in `warrant-article.md`. The homepage uses the article and motion directly, along with the title, introduction and three numbered sections from the summary. Update the appropriate date in `citizen-petition/revisions.json` for a new revision. Keep unresolved choices visible.
-- Each chart file contains a title, an optional subtitle and one Mermaid block. A pinned browser renders the diagram once for the web image and searchable one-page PDF. Check both at normal size for clipped labels and misplaced arrows.
-- Review the two chart images, seven PDFs and four Word files alongside the page. Keep existing paths stable.
+- The chart file `flowchart.md` contains a title, an optional subtitle, one Mermaid block and a four-column, four-row Markdown comparison table. It may end with a one-paragraph source note. Match the numbered rows to the highlighted decisions. The page and one-page PDF share the table and note, and the JPG shows the diagram alone. Check for clipped labels and misplaced arrows.
+- Review the chart image, six PDFs and four Word files alongside the page. Keep existing paths stable.
 
 ## Verify the bylaw reference
 

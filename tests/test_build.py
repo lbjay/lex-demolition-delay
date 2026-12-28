@@ -59,6 +59,25 @@ class BuildTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             website.chart_source(path)
 
+    def test_chart_comparison(self):
+        path = self.path / "chart.md"
+        source = ("# Fixture\n\n```mermaid\nflowchart TD\nA-->B\n```\n\n"
+                  "| Step | Today | Proposed | Effect |\n| --- | --- | --- | --- |\n"
+                  "| 1 | Old | New | D |\n| 2 | A & B | C | E |\n| 3 | Before | <after> | F |\n"
+                  "| 4 | G | H | I |")
+        path.write_text(source)
+        rows = website.chart_source(path)[3]
+        self.assertEqual(len(rows), 5)
+        self.assertIn("A &amp; B", website.comparison(rows))
+        self.assertIn("&lt;after&gt;", website.comparison(rows))
+        path.write_text(source + "\n\nSources & notes")
+        rows, note = website.chart_source(path)[3:]
+        self.assertTrue(website.comparison(rows, note).endswith("Sources &amp; notes</p>"))
+        for broken in (source.replace("| C |", "|"), source + "\n\nNote\n\nExtra", source.rsplit("\n", 1)[0]):
+            path.write_text(broken)
+            with self.assertRaises(ValueError):
+                website.chart_source(path)
+
     def test_reject_extra_and_private(self):
         (self.path / "extra").write_text("extra")
         with self.assertRaises(ValueError):

@@ -50,6 +50,8 @@ try {
       article: [...document.querySelectorAll("#article > h3, #article > p")].map(el => el.innerText).join(" "),
       motion: [...document.querySelectorAll("#motion > :not(h2)")].map(el => el.innerText).join(" "),
       headings: document.querySelectorAll("#summary h3").length,
+      comparison: [...document.querySelectorAll("#flowcharts tr")].map(row =>
+        [...row.cells].map(cell => cell.textContent)),
       downloads: [...document.querySelectorAll("#downloads li a")].map(el => el.href),
       images: [...document.images].filter(img => img.complete && img.naturalWidth && img.alt).map(img => img.src),
       chartLinks: [...document.images].map(img => img.closest("a").href),
@@ -61,9 +63,14 @@ try {
     assert.equal(plain(result.article), await prose("warrant-article"));
     assert.equal(plain(result.motion), await prose("motion"));
     assert.equal(result.headings, 3);
-    assert.equal(result.images.length, 2);
-    assert.deepEqual(result.chartLinks, ["flowchart", "inventory-flowchart"].map(slug => url + "documents/" + slug + ".pdf"));
-    assert.equal(result.downloads.filter(href => href.endsWith(".pdf")).length, 7);
+    const chart = await readFile("citizen-petition/flowchart.md", "utf8");
+    const rows = chart.split("\n").filter(line => line.startsWith("| ") && !line.startsWith("| ---"))
+      .map(line => line.split("|").slice(1, -1).map(cell => cell.trim()));
+    assert.equal(rows.length, 5);
+    assert.deepEqual(result.comparison, rows);
+    assert.equal(result.images.length, 1);
+    assert.deepEqual(result.chartLinks, [url + "documents/flowchart.pdf"]);
+    assert.equal(result.downloads.filter(href => href.endsWith(".pdf")).length, 6);
     assert.deepEqual(result.downloads.filter(href => !href.endsWith(".pdf")),
       ["motion", "redline", "amended-bylaw"].map(slug => url + "documents/" + slug + ".docx"));
     assert.deepEqual(new Set(result.downloads), new Set(result.urls.filter(href => !href.endsWith(".css"))));
@@ -73,7 +80,7 @@ try {
         document.getElementById(target).getBoundingClientRect().top < innerHeight, {}, id);
     }
     const paths = new Set([...result.urls, ...result.images, url + "index.html", url + "documents/article.docx"]);
-    assert.equal(paths.size, 15);
+    assert.equal(paths.size, 13);
     for (const href of paths) {
       assert.ok(href.startsWith(url));
       const name = href.slice(url.length);
@@ -85,7 +92,7 @@ try {
     if (process.argv[2]) {
       await page.screenshot({path: process.argv[2] + "/" + width + ".png", fullPage: true});
     }
-    console.log("Checked 15 paths and page layout at " + width + "px.");
+    console.log("Checked 13 paths and page layout at " + width + "px.");
   }
 } finally {
   server.close();

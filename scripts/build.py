@@ -22,7 +22,7 @@ def revisions_for(root):
 
 
 def preview_slug(name):
-    # Match the whole item name first, including names like inventory-flowchart.
+    # Match the whole item name first, including names like amended-bylaw.
     for slug in sorted(validate.PDFS, key=len, reverse=True):
         if name == slug or re.fullmatch(rf"{re.escape(slug)}-[\w.-]+", name):
             return slug
