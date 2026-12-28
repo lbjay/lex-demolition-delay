@@ -108,16 +108,12 @@ def motion_text(path):
     return "\n      ".join(paragraphs)
 
 
-def downloads():
-    labels = {**FORMAL, "summary": "Summary of Changes",
-              **{slug: chart[1] for slug, chart in CHARTS.items()}}
-    for slug, label in labels.items():
-        formats = ["PDF"]
-        if slug in FORMAL and slug != "article":
-            formats.append("DOCX")
+def motion_links():
+    for slug in ("motion", "redline", "amended-bylaw"):
+        label = FORMAL[slug]
         links = [f'<a href="documents/{slug}.{fmt.lower()}" aria-label="{label} ({fmt})">{fmt}</a>'
-                 for fmt in formats]
-        yield f'<li><span>{label}</span>{" ".join(links)}</li>'
+                 for fmt in ("PDF", "DOCX")]
+        yield f'<p>{label} <span>({", ".join(links)})</span></p>'
 
 
 def page(root, out, summary, revisions):
@@ -140,4 +136,4 @@ def page(root, out, summary, revisions):
         article_title=html.escape(article_title),
         article="\n      ".join(f"<p>{markup(text)}</p>" for _, text in article),
         motion=motion_text(content / "motion.md"), sections="\n      ".join(sections),
-        charts=chart_sections(root, out), downloads="\n        ".join(downloads())) + "\n"
+        charts=chart_sections(root, out), motion_links="\n        ".join(motion_links())) + "\n"

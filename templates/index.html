@@ -24,7 +24,6 @@
     <a href="#motion">Motion</a>
     <a href="#summary">Summary of Changes</a>
     <a href="#flowcharts">Flowchart</a>
-    <a href="#downloads">Downloads</a>
   </nav>
   <main>
     <section id="intro">
@@ -39,10 +38,16 @@
       </div>
       <h3>$article_title</h3>
       $article
+      <div class="document-links">
+        <a href="documents/article.pdf">Warrant article (PDF)</a>
+      </div>
     </section>
     <section id="motion" class="document">
       <h2>Motion</h2>
       $motion
+      <div class="document-links">
+        $motion_links
+      </div>
     </section>
     <section id="summary">
       <h2>Summary of Changes</h2>
@@ -53,13 +58,7 @@
       <h2>Flowchart</h2>
       $charts
     </section>
-    <section id="downloads">
-      <h2>Downloads</h2>
-      <ul>
-        $downloads
-      </ul>
-      <a href="#contents">Back to contents ↑</a>
-    </section>
+    <p><a href="#contents">Back to contents ↑</a></p>
   </main>
 </body>
 </html>

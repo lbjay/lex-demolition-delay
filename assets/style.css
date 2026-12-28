@@ -16,7 +16,7 @@ body {
   gap: 3rem clamp(3rem, 6vw, 5.5rem);
 }
 
-header, nav, .eyebrow, .revision, #downloads ul, main a {
+header, nav, .eyebrow, .revision, .document-links, main a {
   font: 1rem/1.45 system-ui, sans-serif;
 }
 
@@ -147,17 +147,10 @@ img {
 #flowcharts td:last-child { background: #edf8f5; }
 #flowcharts .note { margin-bottom: 1rem; font: 0.9rem/1.45 system-ui, sans-serif; }
 
-#downloads ul { padding: 0; margin-bottom: 2rem; }
-#downloads li {
-  display: flex;
-  gap: 1rem;
-  align-items: baseline;
-  border-bottom: 1px solid var(--line);
-  padding: 0.9rem 0;
-}
-
-#downloads span { margin-right: auto; }
-#downloads li a { font-size: 0.9rem; font-weight: 600; }
+.document-links { margin-top: 1.5rem; }
+.document-links p + p { margin-top: 0.5rem; }
+.document-links span { white-space: nowrap; }
+main > p { margin-top: 2rem; }
 
 @media (max-width: 60rem) {
   body { display: block; max-width: 48rem; }
@@ -182,7 +175,6 @@ img {
   h2 { font-size: 1.65rem; }
   h3 { font-size: 1.25rem; }
   section + section { margin-top: 1.75rem; }
-  #downloads li { gap: 0.6rem; }
 }
 
 @media (max-height: 26rem) {

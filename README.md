@@ -53,7 +53,7 @@ python -IB scripts/build.py
 node tests/site.mjs
 ```
 
-The downloads section offers PDFs for all six items and Word files for the motion and both versions of Chapter 19. The chart image opens its PDF. The build keeps `documents/article.docx` available for existing links.
+Each document links to its PDF. The motion also links to its Word file and both versions of Chapter 19 in PDF and Word. The chart image opens its PDF. The build keeps `documents/article.docx` available for existing links.
 
 Open `dist/index.html` locally. The browser test serves only the preview on loopback and checks all 13 paths at phone and desktop widths. To save screenshots, pass an existing directory outside the site as the argument to `node tests/site.mjs`.
 

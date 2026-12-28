@@ -25,7 +25,7 @@ const server = createServer(async (request, response) => {
   response.writeHead(404).end();
 });
 
-const sections = ["intro", "article", "motion", "summary", "flowcharts", "downloads"];
+const sections = ["intro", "article", "motion", "summary", "flowcharts"];
 const plain = text => text.replace(/\s+/g, " ").trim();
 async function prose(name) {
   const source = await readFile("citizen-petition/" + name + ".md", "utf8");
@@ -48,11 +48,12 @@ try {
       sections: [...document.querySelectorAll("main > section")].map(el => el.id),
       toc: [...document.querySelectorAll("nav a")].map(el => el.hash.slice(1)),
       article: [...document.querySelectorAll("#article > h3, #article > p")].map(el => el.innerText).join(" "),
-      motion: [...document.querySelectorAll("#motion > :not(h2)")].map(el => el.innerText).join(" "),
+      motion: [...document.querySelectorAll("#motion > p, #motion > blockquote")].map(el => el.innerText).join(" "),
       headings: document.querySelectorAll("#summary h3").length,
       comparison: [...document.querySelectorAll("#flowcharts tr")].map(row =>
         [...row.cells].map(cell => cell.textContent)),
-      downloads: [...document.querySelectorAll("#downloads li a")].map(el => el.href),
+      downloads: [...document.querySelectorAll('main a[href^="documents/"]')]
+        .filter(el => el.innerText.trim()).map(el => [el.closest("section").id, el.getAttribute("href")]),
       images: [...document.images].filter(img => img.complete && img.naturalWidth && img.alt).map(img => img.src),
       chartLinks: [...document.images].map(img => img.closest("a").href),
       urls: [...document.querySelectorAll("link, a")].filter(el => !el.hash).map(el => el.href),
@@ -70,10 +71,13 @@ try {
     assert.deepEqual(result.comparison, rows);
     assert.equal(result.images.length, 1);
     assert.deepEqual(result.chartLinks, [url + "documents/flowchart.pdf"]);
-    assert.equal(result.downloads.filter(href => href.endsWith(".pdf")).length, 6);
-    assert.deepEqual(result.downloads.filter(href => !href.endsWith(".pdf")),
-      ["motion", "redline", "amended-bylaw"].map(slug => url + "documents/" + slug + ".docx"));
-    assert.deepEqual(new Set(result.downloads), new Set(result.urls.filter(href => !href.endsWith(".css"))));
+    assert.deepEqual(result.downloads, [
+      ["article", "documents/article.pdf"],
+      ...["motion", "redline", "amended-bylaw"].flatMap(slug =>
+        ["pdf", "docx"].map(ext => ["motion", `documents/${slug}.${ext}`])),
+      ["summary", "documents/summary.pdf"],
+      ["flowcharts", "documents/flowchart.pdf"],
+    ]);
     for (const id of [...sections, "contents"]) {
       await page.click('a[href="#' + id + '"]');
       await page.waitForFunction(target => location.hash === "#" + target &&
