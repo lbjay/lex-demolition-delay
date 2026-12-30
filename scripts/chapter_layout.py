@@ -11,16 +11,20 @@ from reportlab.platypus import Paragraph
 from combined_motion import markup
 
 
-def highlighted(content):
-    return f'<font backColor="#fff2a8">{content}</font>'
-
-
 def deleted(text):
-    return f'<font color="#b00020"><strike>{html.escape(text)}</strike></font>'
+    return f"<strike>{html.escape(text)}</strike>"
 
 
 def added(text):
-    return highlighted(html.escape(text))
+    return f"<u>{html.escape(text)}</u>"
+
+
+def marked_paragraph(content, tag, style):
+    # ReportLab 5.1.0 loses the indent on wrapped strikes and underlines
+    # when there is only one run. Split plain paragraphs into two runs.
+    if "<" not in content and " " in content:
+        content = content.replace(" ", f" </{tag}><{tag}>", 1)
+    return Paragraph(f"<{tag}>{content}</{tag}>", style)
 
 
 def tokens(text):
@@ -116,14 +120,10 @@ def redline_paragraph(block, s):
     history = history_markup(block.history, kind)
     if block.old is None:
         label = html.escape(block.new_label)
-        return Paragraph(highlighted(compose(block, label, markup(block.new), kind)), s[kind])
+        return marked_paragraph(compose(block, label, markup(block.new), kind), "u", s[kind])
     if block.new is None:
         plain = f"{block.label} — {block.old}" if kind == "def" else f"{block.label} {block.old}".strip()
-        first, space, rest = f"{plain} {block.history}".strip().partition(" ")
-        # Use two runs. ReportLab 5.1.0 ignores the left indent when it strikes the
-        # wrapped lines of a paragraph that has only one.
-        text = deleted(first + space) + (deleted(rest) if rest else "")
-        return Paragraph(text, s[kind])
+        return marked_paragraph(html.escape(f"{plain} {block.history}".strip()), "strike", s[kind])
     if block.new_label != block.label:
         label = f"{deleted(block.label)} {added(block.new_label)}" if block.label else added(block.new_label)
     else:

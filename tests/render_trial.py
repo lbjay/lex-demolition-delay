@@ -3,22 +3,25 @@
 import re
 import subprocess
 import sys
+from datetime import date
+from io import BytesIO
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
+from PIL import Image
 from reportlab.platypus import Paragraph
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
 from chapter import Block
 from chapter_layout import redline_paragraph
-from combined_motion import parse, story, styles, write_pair
+from combined_motion import parse, story, styles
+from documents import write_dated_pair
 from docx_story import W_NS
 
 HEADING = "RENDERING TEST / FICTIONAL EXAMPLE"
-LABEL = "Test fixture · working draft · December 15, 2026"
-RED = "B00020"
+REVISION = date(2027, 1, 3)
 W = f"{{{W_NS}}}"
 FILES = {"motion.docx", "motion.pdf", "redline.docx", "redline.pdf"}
 
@@ -53,8 +56,8 @@ def render(directory):
         redline_paragraph(Block("3", "step", "", None, replacement), s),
     ]
     directory.mkdir()
-    write_pair(directory / "motion", "Example motion", motion, LABEL)
-    write_pair(directory / "redline", "Example redline", redline, LABEL)
+    write_dated_pair(directory / "motion", "Example motion", motion, REVISION)
+    write_dated_pair(directory / "redline", "Example redline", redline, REVISION)
 
 
 def validate(directory):
@@ -67,50 +70,58 @@ def validate(directory):
             check(archive.testzip() is None, "Damaged DOCX")
             doc = ET.fromstring(archive.read("word/document.xml"))
             footer = ET.fromstring(archive.read("word/footer1.xml"))
-        check(LABEL in "".join(footer.itertext()), "Missing DOCX draft label")
+        label = f"Example {name} · working draft"
+        check("".join(footer.itertext()).startswith(label + "Page "), "Incorrect DOCX draft label")
+        last = list(doc.iter(W + "p"))[-1]
+        check("".join(last.itertext()) == "(1/3/2027)" and last.find(f".//{W}b") is not None,
+              "Expected a bold revision date at the end")
         paragraphs = [normalize("".join(p.itertext())) for p in doc.iter(W + "p")]
         if name == "motion":
             source = (HERE / "fixtures" / "motion.md").read_text()
             expected = [line.strip().removeprefix("> ").replace("**", "")
                         for line in source.splitlines() if line.strip()]
-            check(paragraphs[3:] == expected, "Motion differs from Markdown")
+            check(paragraphs[3:-1] == expected, "Motion differs from Markdown")
         else:
-            check(paragraphs == [
+            check(paragraphs[:-1] == [
                 HEADING, "Example redline", "§ 1. Meet on Monday Friday at noon.",
                 "§ 2. Reply promptly.", "§ 2. Notice — Give members [notice period] to reply.",
             ], "Redline content changed")
             deleted, added = [], []
             for run in doc.iter(W + "r"):
-                color = run.find(f"{W}rPr/{W}color")
-                struck = run.find(f"{W}rPr/{W}strike") is not None
-                shading = run.find(f"{W}rPr/{W}shd")
-                check((color is not None and color.get(W + "val") == RED) == struck,
-                      "Incorrect DOCX deletion color")
-                if struck:
+                props = run.find(W + "rPr")
+                check(all(props.find(W + tag) is None for tag in ("color", "shd", "highlight")),
+                      "Unexpected DOCX redline color or highlighting")
+                if props.find(W + "strike") is not None:
                     deleted.append("".join(run.itertext()))
-                if shading is not None:
-                    check(color is None and shading.get(W + "fill") == "FFF2A8",
-                          "Incorrect DOCX addition colors")
+                underline = props.find(W + "u")
+                if underline is not None:
+                    check(underline.get(W + "val") == "single", "Expected a single underline")
                     added.append("".join(run.itertext()))
             check("".join(deleted) == "Monday§ 2. Reply promptly.", "Incorrect DOCX deletions")
             check("".join(added) == "Friday§ 2. Notice — Give members [notice period] to reply.",
                   "Incorrect DOCX additions")
         pdf = directory / f"{name}.pdf"
         text = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], encoding="utf-8")
-        check(normalize(text) == normalize(" ".join([*paragraphs, LABEL, "Page 1"])),
+        check(normalize(text) == normalize(" ".join([*paragraphs, label, "Page 1"])),
               f"{name} PDF and DOCX differ")
         check(text.count("\f") == 1, "Expected a single fixture page")
         if name == "redline":
-            page = ET.fromstring(subprocess.check_output(
-                ["pdftohtml", "-xml", "-stdout", str(pdf)]))
-            red_fonts = {font.get("id") for font in page.iter("fontspec")
-                         if font.get("color", "").upper() == "#" + RED}
-            red_text = " ".join("".join(t.itertext()) for t in page.iter("text")
-                                if t.get("font") in red_fonts)
-            check(normalize(red_text) == "Monday § 2. Reply promptly.",
-                  "Incorrect PDF redline coloring")
-            pixels = subprocess.check_output(["pdftoppm", "-r", "72", str(pdf)])
-            check(bytes.fromhex("FFF2A8") in pixels, "Missing yellow PDF highlight")
+            check_pdf_marks(pdf)
+
+
+def check_pdf_marks(pdf):
+    """Locate the horizontal lines relative to the words in the rendered fixture."""
+    boxes = ET.fromstring(subprocess.check_output(["pdftotext", "-bbox", str(pdf), "-"]))
+    image = Image.open(BytesIO(subprocess.check_output(["pdftoppm", "-r", "216", str(pdf)])))
+    red, green, blue = image.split()
+    check(red == green == blue, "Unexpected PDF redline color")
+    for word, low, high in (("Monday", .3, .7), ("Friday", .8, 1.1)):
+        box = next(w for w in boxes.findall(".//{*}word") if w.text == word)
+        x1, y1, x2, y2 = (round(3 * float(box.get(k))) for k in ("xMin", "yMin", "xMax", "yMax"))
+        rows = [y for y in range(y1, y2 + 3)
+                if all(image.getpixel((x, y))[0] < 128 for x in range(x1 + 2, x2 - 2))]
+        check(rows and all(low <= (y - y1) / (y2 - y1) <= high for y in rows),
+              f"Missing or misplaced PDF marking on {word}")
 
 
 if __name__ == "__main__":

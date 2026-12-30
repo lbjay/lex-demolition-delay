@@ -50,6 +50,15 @@ def prose_story(title, parts, *, body_leading=15.5):
             *(Paragraph(markup(text), styles[kind]) for kind, text in parts)]
 
 
+def write_dated_pair(base, title, paragraphs, revision):
+    """Keep the revision date with the last paragraph in both formats."""
+    last = paragraphs[-1]
+    last.style = ParagraphStyle("last", parent=last.style, keepWithNext=True)
+    style = ParagraphStyle("revision", fontName="Times-Bold", fontSize=12, leading=14, spaceBefore=10)
+    date = Paragraph(f"({revision.month}/{revision.day}/{revision.year})", style)
+    write_pair(base, title, [*paragraphs, date], f"{title} · working draft")
+
+
 def generate(root, out, revision, article_revision, *, only=None):
     content = root / "citizen-petition"
     summary = None
@@ -73,8 +82,7 @@ def generate(root, out, revision, article_revision, *, only=None):
         paragraphs = motion.story(opening, steps, motion.styles(), KICKER,
                                   "Presented as one motion for a single vote, in the order of the "
                                   "Chapter 19 text it changes.")
-        write_pair(out / "motion", "Combined Motion", paragraphs,
-                   f"Combined Motion · working draft · {revision}")
+        write_dated_pair(out / "motion", "Combined Motion", paragraphs, revision)
 
     s = layout.styles()
     for name, title, legend, render in (
@@ -91,5 +99,8 @@ def generate(root, out, revision, article_revision, *, only=None):
         paragraphs = [Paragraph(KICKER, s["kicker"]), Paragraph(title, s["title"]),
                       Paragraph(legend, s["legend"])]
         paragraphs += layout.chapter_story(chapter, s, lambda b: render(b, s))
-        write_pair(out / name, title, paragraphs, f"{title} · working draft · {revision}")
+        if name == "redline":
+            write_dated_pair(out / name, title, paragraphs, revision)
+        else:
+            write_pair(out / name, title, paragraphs, f"{title} · working draft · {revision}")
     return summary, chapter

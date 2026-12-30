@@ -61,7 +61,7 @@ The build validates a temporary tree before updating `dist/`. For an independent
 
 ## Update a draft
 
-- Edit only the approved source. Keep the motion link-free. Verify that the redline shows deletions in red strikethrough and additions in black on pale yellow, and that both readings reconstruct correctly.
+- Edit only the approved source. Keep the motion link-free. Verify that the redline strikes through deletions and underlines additions, without color or highlighting. Check that both readings reconstruct correctly. The motion and redline PDFs and Word documents end with the bold revision date in parentheses, e.g. **(1/3/2027)**.
 - The build applies each numbered instruction to the verified Chapter 19 text. Replacement prose, quoted strike and insert text, sub-steps and subsection letters come from the motion, so they can be edited, added or removed freely. Reletter sub-steps (a., b., …) and subsections (**A.**, **B.**, …) to stay consecutive. Each instruction heading must be listed in `REVIEWED` in `scripts/chapter.py`. Adding a heading or pointing one at a different provision needs a check of how it applies, plus an entry there. A failed build names the instruction and the text it could not apply.
 - After editing a public source in `citizen-petition/`, check each affected provision in [`docs/cross-references.md`](docs/cross-references.md) and update the table when the motion's provisions change.
 - Keep the article title and paragraphs in `warrant-article.md`. The homepage uses the article and motion directly, along with the title, introduction and three numbered sections from the summary. Update the appropriate date in `citizen-petition/revisions.json` for a new revision. Keep unresolved choices visible.

@@ -131,21 +131,20 @@ def word_paragraphs(path):
 def projection(paragraph, amended):
     parts = []
     for run in paragraph.iter(W + "r"):
-        color = run.find(f"{W}rPr/{W}color")
-        red = color is not None and color.get(W + "val") == "B00020"
-        struck = run.find(f"{W}rPr/{W}strike") is not None
-        shading = run.find(f"{W}rPr/{W}shd")
-        added = shading is not None
-        check(struck == red, "Only deletions must be red and struck through")
-        if added:
-            check(not struck and shading.get(W + "fill") == "FFF2A8",
-                  "Only additions may have yellow shading")
+        props = run.find(W + "rPr")
+        struck = props.find(W + "strike") is not None
+        underline = props.find(W + "u")
+        added = underline is not None
+        check(all(props.find(W + tag) is None for tag in ("color", "shd", "highlight")),
+              "Unexpected redline color or highlighting")
+        check(not added or (not struck and underline.get(W + "val") == "single"),
+              "Expected single underlining only on additions")
         if not (struck if amended else added):
             parts.append("".join(run.itertext()))
     return "".join(parts)
 
 
-def documents(root, out, blocks, *, slugs=PDFS):
+def documents(root, out, blocks, revision, *, slugs=PDFS):
     for slug in slugs:
         text = pdf_text(out / f"{slug}.pdf")
         if slug in CHARTS:
@@ -161,11 +160,19 @@ def documents(root, out, blocks, *, slugs=PDFS):
             check(all(compact(cell) in raw for row in [*rows, [note or ""]] for cell in row),
                   f"Missing PDF comparison text in {slug}")
             continue
-        body = re.sub(r"(?m)^.*· working draft · \d{4}-\d\d-\d\d\s+Page \d+\s*$", "", text)
+        dated = slug in {"motion", "redline"}
+        suffix = "" if dated else r" · \d{4}-\d\d-\d\d"
+        body = re.sub(rf"(?m)^.*· working draft{suffix}\s+Page \d+\s*$", "", text).strip()
         if slug in FORMAL:
             paras = word_paragraphs(out / f"{slug}.docx")
             word = ["".join(p.itertext()) for p in paras]
             check(compact(body) == compact(" ".join(word)), f"PDF/DOCX mismatch in {slug}")
+            if dated:
+                date = f"({revision.month}/{revision.day}/{revision.year})"
+                check(word[-1] == date and body.endswith(date) and body.count(date) == 1,
+                      f"Expected a single final revision date in {slug}")
+                paras = paras[:-1]
+                body = body.removesuffix(date)
             if slug == "redline":
                 for p, block in zip(paras[5:], blocks, strict=True):
                     for amended in (False, True):

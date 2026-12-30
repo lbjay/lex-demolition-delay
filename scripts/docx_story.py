@@ -49,7 +49,7 @@ class Runs(HTMLParser):
     def __init__(self, style):
         super().__init__(convert_charrefs=True)
         family, bold, italic = font(style.fontName)
-        self.stack = [{"family": family, "b": bold, "i": italic, "strike": False,
+        self.stack = [{"family": family, "b": bold, "i": italic, "strike": False, "u": False,
                        "size": style.fontSize, "color": hex_color(style.textColor), "bg": None}]
         self.runs = []
 
@@ -59,12 +59,8 @@ class Runs(HTMLParser):
         if tag == "br":
             self.runs.append((None, fmt))
             return
-        if tag == "b":
-            fmt["b"] = True
-        elif tag == "i":
-            fmt["i"] = True
-        elif tag == "strike":
-            fmt["strike"] = True
+        if tag in ("b", "i", "strike", "u"):
+            fmt[tag] = True
         elif tag == "font":
             unknown = set(attrs) - {"name", "size", "color", "backcolor"}
             if unknown:
@@ -108,6 +104,8 @@ def run_xml(text, fmt):
         props.append(f'<w:color w:val="{fmt["color"]}"/>')
     size = round(fmt["size"] * 2)
     props.append(f'<w:sz w:val="{size}"/><w:szCs w:val="{size}"/>')
+    if fmt["u"]:
+        props.append('<w:u w:val="single"/>')
     if fmt["bg"]:
         props.append(f'<w:shd w:val="clear" w:color="auto" w:fill="{fmt["bg"]}"/>')
     content = "<w:br/>" if text is None else f'<w:t xml:space="preserve">{escape(text)}</w:t>'

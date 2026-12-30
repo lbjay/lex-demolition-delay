@@ -52,7 +52,7 @@ def preview(root, name):
                                            only=slug)
             if slug in website.FORMAL:
                 files.append(docs / f"{slug}.docx")
-        validate.documents(root, docs, blocks, slugs=[slug])
+        validate.documents(root, docs, blocks, revisions["draft"], slugs=[slug])
         destinations = []
         for path in files:
             destinations.append(path.replace(output / f"{name}{path.suffix}"))
@@ -75,7 +75,7 @@ def build(output):
         (stage / "index.html").write_text(website.page(ROOT, stage, summary, revisions))
         shutil.copyfile(ROOT / "assets/style.css", stage / "style.css")
         validate.files(stage)
-        validate.documents(ROOT, docs, blocks)
+        validate.documents(ROOT, docs, blocks, revisions["draft"])
         if output.exists():
             # Update only previously validated generated files, with the page last.
             for name in sorted(validate.EXPECTED, key=lambda path: path == "index.html"):

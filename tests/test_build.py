@@ -181,11 +181,17 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(by_key["19-2/SB/B"].new, by_key["19-2/SB/B"].old)
         self.assertIsNone(by_key["19-2/SB/C"].new)
 
-    def test_struck_paragraph_alignment(self):
-        """Strikes on wrapped lines must start at the paragraph's indent."""
-        block = chapter.Block("1", "def_item", "C.", "Struck provision text. " * 20, None)
+    def test_marked_paragraph_alignment(self):
+        """Strikes and underlines on wrapped lines must start at the paragraph's indent."""
+        text = "Example provision text. " * 20
+        for block in (chapter.Block("1", "def_item", "C.", text, None),
+                      chapter.Block("2", "def_item", "", None, text, new_label="C.")):
+            with self.subTest(block=block.key):
+                self.check_mark_alignment(block)
+
+    def check_mark_alignment(self, block):
         paragraph = chapter_layout.redline_paragraph(block, chapter_layout.styles())
-        canvas = Canvas(str(self.path / "strike.pdf"))
+        canvas = Canvas(str(self.path / "marks.pdf"))
         starts = []
         canvas.line = lambda x1, y1, x2, y2: starts.append((round(y1, 1), x1))
         paragraph.wrapOn(canvas, 300, 700)
