@@ -2,7 +2,7 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
 1. In § 19-2, strike the definition of DEMOLITION and insert the following.
 
-> **DEMOLITION** — Any act of pulling down, destroying, removing or razing a building, substantial destruction of a building, or commencing any such work with the intent of completing the same. "Demolition" as used herein shall be deemed to include demolition by neglect. Substantial destruction is work that removes more than 50% of the area of a building's exterior walls, or more than 50% of the area of its roof, whether or not to be rebuilt. Removing or replacing siding, roofing, windows or doors does not count toward the limits if the structure of the wall or roof remains. Work within any three-year period is counted together.
+> **DEMOLITION** — Any act of pulling down, destroying, removing or razing a building, substantial destruction of a building, or commencing any such work with the intent of completing the same. "Demolition" as used herein shall be deemed to include demolition by neglect. Substantial destruction is work that removes more than 50% of the area of a building's exterior walls, or more than 50% of the area of its roof, whether or not to be rebuilt. Removing or replacing siding, roofing, windows or doors shall not count toward the limits if the structure of the wall or roof remains. Work within any three-year period is counted together.
 
 2. In § 19-2, amend the definition of SIGNIFICANT BUILDING as follows.
 
@@ -26,7 +26,7 @@ Move that the Town amend Chapter 19 of the Code of Lexington as follows.
 
 6. After § 19-3G, insert the following subsection.
 
-> **H. Expiration of review.** Notwithstanding Subsection F, the outcome of a review under this section expires one year after a demolition permit could first be issued under Subsection C or F, unless demolition has begun under a valid permit. After expiration, demolition requires a new application and review. Time during an appeal or court action concerning the permit or the outcome of review does not count toward the year. No outcome of review shall expire under this subsection before July 1, 2028.
+> **H. Expiration of review.** Notwithstanding Subsection F, the outcome of a review under this section expires one year after a demolition permit could first be issued under Subsection C or F, unless demolition has begun under a valid permit. After expiration, demolition requires a new application and review. Time during an appeal or court action concerning the permit or the outcome of review shall not count toward the year. No outcome of review shall expire under this subsection before July 1, 2028.
 
 7. Amend § 19-8 as follows.
 
